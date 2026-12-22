@@ -11,7 +11,7 @@ The desktop interface and the 19-chapter manual are in Simplified Chinese. The s
 ## Install
 
 1. Use Windows x64 (build 19041+) with .NET Framework 4.8, [Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
-2. Open Releases and download AIHub-Community-3.1.0-Setup.exe and SHA256SUMS.txt. Compare the SHA-256 digest using PowerShell Get-FileHash. The installer is unsigned. Only proceed if you trust its origin.
+2. Open Releases and download AIHub-Community-4.1.0-Setup.exe and SHA256SUMS.txt. Compare the SHA-256 digest using PowerShell Get-FileHash. The installer is unsigned. Only proceed if you trust its origin.
 3. Review the license and install for the current Windows user. Open AI Hub Community from the Start menu. A fresh installation starts with an empty library.
 
 ## First project
@@ -29,4 +29,4 @@ Back up before upgrades. Disconnect configured clients before uninstalling. Exit
 
 This repository distributes documentation and release assets. It does not contain the complete build project. Some installed scripts are readable. Third-party rights are preserved.
 
-Version 3.1 includes a task board and an environment checker. The installer bundles VC libraries. WebView2 Runtime 131 or newer is required. Close the tray app before running Repair.exe.
+Version 4.1 adds the live studio, collaboration flow, model switcher, and read-only history linking. The installer bundles VC libraries. WebView2 Runtime 131 or newer is required. Close the tray app before running Repair.exe.

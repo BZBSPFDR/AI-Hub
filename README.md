@@ -10,9 +10,9 @@ AI Hub 把这些信息放进同一份项目记录。你可以挑出几条记忆�
 
 ## 下载和安装
 
-3.1 新增任务看板、回执核对、授权后单次决策恢复和[环境修复](docs/环境修复.txt)。安装器内置 Python、Node.js 和 VC 组件。检测到缺少 WebView2 Runtime 时可选择在线补齐或离线包。
+4.1 新增实时工作台、项目协作流、主备模型切换、只读历史来源关联和[环境修复](docs/环境修复.txt)。安装器内置 Python、Node.js 和 VC 组件。检测到缺少 WebView2 Runtime 时可选择在线补齐或离线包。
 
-打开本仓库的 **Releases**，选择 v3.1.0 中的 **AIHub-Community-3.1.0-Setup.exe**。另有离线中文手册和 SHA256SUMS.txt。GitHub 自动提供的 Source code 压缩包只包含此资料仓库的文件。
+打开本仓库的 **Releases**，选择 v4.1.0 中的 **AIHub-Community-4.1.0-Setup.exe**。另有离线中文手册和 SHA256SUMS.txt。GitHub 自动提供的 Source code 压缩包只包含此资料仓库的文件。
 
 1. 准备 Windows x64（内部版本 19041 起）、.NET Framework 4.8、[Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。无需另装 Python、Node.js 或 Docker。
 2. 按[快速入门](docs/快速入门.md)核对校验值。安装器未签名，来源或校验值有疑问时请暂停安装。

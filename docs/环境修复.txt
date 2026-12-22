@@ -1,4 +1,4 @@
-AI Hub Community 3.1.0 | 安装和修复环境
+AI Hub Community 4.1.0 | 安装和修复环境
 
 先核对 SHA256SUMS.txt 和安装器来源。本版安装器未签名。请勿关闭系统防护。
 使用 Windows x64（内部版本 19041 或更高），至少留出 1 GB。旧用户请先备份并退出托盘。
