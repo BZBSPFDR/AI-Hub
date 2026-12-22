@@ -14,4 +14,6 @@
 | libffi、bzip2、Unicode 数据、liblzma | Python 运行时相关依赖，XZ 项目仅使用 liblzma | [Python](licenses/Python.txt) · [Unicode](licenses/Unicode.txt) · [XZ](licenses/XZ.txt) |
 | [SQLite 3.49.1](https://www.sqlite.org/copyright.html) | 本地数据库引擎，SQLite 上游声明核心代码属公有领域 | 参见上游声明 |
 
-Windows、.NET Framework、Edge WebView2 Runtime、Visual C++ x64 运行库和 AI 客户端由用户按各自许可另行取得。未附带模型权重、订阅或账号。
+Windows、.NET Framework、Edge WebView2 Runtime和 AI 客户端由用户按各自许可另行取得。未附带模型权重、订阅或账号。
+
+便携版及社区版在应用目录内附带 CPython 3.12.10 随附的 vcruntime140.dll 和 vcruntime140_1.dll。请保留 licenses/Python.txt 中 Microsoft 可再分发代码条款。WebView2 Runtime 由用户按需从 Microsoft 获取。

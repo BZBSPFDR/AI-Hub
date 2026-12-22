@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Hub 2.4 公开版使用手册</title><style>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Hub 3.1 公开版使用手册</title><style>
 *{box-sizing:border-box}body{--bg:#f2f6fa;--panel:#fff;--txt:#172f44;--soft:#d9f4ec;--hi:#006654;--warn:#8b4913;--line:#d3dee5;--muted:#51687c;background:var(--bg);font-family:"Microsoft YaHei",sans-serif;padding:0 8px}button,input{font:inherit;color:var(--txt);border:1px solid var(--line);border-radius:9px;background:white;padding:7px 12px}button{cursor:pointer}button:hover{background:var(--soft)}
 
 #book{max-width:990px;margin:16px auto 40px;line-height:1.8;color:var(--txt);font-size:15px;overflow-wrap:anywhere}
@@ -20,7 +20,38 @@
 #book .note{border-color:var(--warn);color:var(--warn)}
 #book [hidden]{display:none!important}
 @media print{#book .tools,#book button,#book summary:after{display:none}#book details{break-inside:avoid}#book{font-size:13px}#book strong{font-size:15px}}
-</style><body><div id="book"><div class="intro"><em>AI HUB　/　2.4 公开版　·　使用手册</em><h2>从第一条记忆到多助手协作</h2>第一次用，从第 01 章开始。想换助手看 03 和 11，额度快用完看 10 和 15，出错先看 16。示例只复制文字，不会自动发送。</div><div class="tools"><input type="search" aria-label="搜索教程" placeholder="搜索教程，例如 权限、派单、误删"><button data-all>展开结果</button><button data-close>收起</button><button data-reset>重置搜索</button><small role="status"></small></div><details data-topic="首页概览"><summary><em>01 · 入门</em><strong>第一次用，先走完一次交接</strong><small>首页概览</small></summary><div><p>把 AI Hub 当作项目记录本。你在助手里做事，在这里找记录、选人和验收。先用虚构的「纸飞机练习」走一遍，不必先改设置。</p><p class="item"><b>1</b>从可信来源取得 Community 安装器，核对 SHA-256 后运行。程序未签名，遇到未知发布者提示先核实来源。确认安装到当前 Windows 用户后，从桌面或开始菜单打开 AI Hub Community。数据位于 %LOCALAPPDATA%\AIHubCommunity\Data，卸载后仍会保留。 首次全新使用时空库是正常现象，暂不接入助手也可以手动写记忆。</p><p class="item"><b>2</b>点右上角「＋ 写记忆」。标题填「第一次试飞」，项目名称填「纸飞机练习」，选「全部 AI 可读」，正文写「纸翼宽 8 厘米。下次只改到 9 厘米。」点「保存」。</p><p class="item"><b>3</b>到「共享记忆」搜纸飞机练习，确认正文。按第 03 章接入一个已安装的助手，例如 Codex。在「连接诊断」点「检测四个连接」，检查已接入的那一项。打开该助手新对话，发送下方示例。</p><blockquote><span>请用 memory_search 查询项目「纸飞机练习」。原来的纸翼宽多少？下一步做什么？只读，不要保存。查不到请直说。</span><button type="button" data-copy>复制示例</button></blockquote><p class="item"><b>4</b>答出 8 厘米和 9 厘米，说明它读到了你没有写在提问里的信息。请它再做下方模拟交接，回工作台重新打开「共享记忆」查看新条目的来源与时间。</p><blockquote><span>纸飞机练习已完成纸面方案，目标翼宽定为 9 厘米，未实际试飞。请用 memory_save 把这项进度作为新的项目摘要保存，并回读确认。</span><button type="button" data-copy>复制示例</button></blockquote><p class="item"><b>5</b>换另一个已接入的助手，问「继续纸飞机练习，现在定了多少厘米？试飞了吗？」预期答 9 厘米、尚未试飞。练习结束后只将核对过的练习条目移到回收站。</p><p class="note">练习可能消耗助手额度。接入记忆工具和允许扫描历史是两项独立操作，不需要为这项练习开启全盘历史索引。</p></div></details><details data-topic="快捷启动"><summary><em>02 · 入门</em><strong>窗口、后台和五个助手怎样配合</strong><small>快捷启动</small></summary><div><p>桌面窗口与本机网页使用同一个公开版资料库。启动本版本后，可在这台电脑访问 http://127.0.0.1:18777/hub 。只允许本机访问。网页打不开时检查托盘、程序和端口。</p><p class="item"><b>1</b>在「快捷启动」点对应助手，可能切回已打开的窗口。打开程序不会替你发送任务。找不到时先从 Windows 开始菜单确认是否已安装。</p><p class="item"><b>2</b>用右上角「明暗」切换主题。每页展开「如何使用」看简要步骤，「帮助」回到本指南。离开编辑页面前先保存，切页可能清掉筛选和草稿。</p><p class="item"><b>3</b>右键任务栏右下角隐藏图标里的立方体，查看「关闭窗口时最小化到托盘」。勾选后点 × 仍会在后台运行。要彻底关闭选「完全退出」，任务管理器中查 AIHub.exe。</p><p class="item"><b>4</b>完全退出后，网页、看板与工作台定时同步停止。已接入的助手可按需启动记忆工具，需要程序文件和数据目录仍在原位置。不要同时让两个版本改写同一个助手的连接。</p><p class="note">共享的是项目摘要。不同助手的账户、订阅额度、聊天上下文和打开的文件不会随之同步。它们也不会一直互相发消息。</p></div></details><details data-topic="连接诊断"><summary><em>03 · 入门</em><strong>接入四个记忆助手，单独测试 Gemini</strong><small>连接诊断</small></summary><div><p class="item"><b>1</b>先安装并登录所需客户端，再退出该客户端。可接入 Codex、Antigravity、OpenCode、DeepSeek。只开通打算使用的助手，未安装的项目可以跳过。</p><p class="item"><b>2</b>打开「迁移与接入 → 本机 AI 与数据来源」，展开助手，核对程序、脚本及助手名，再点「接入此 AI」。接入会备份配置。若已有其他版本的记忆连接，先确认归属，勿手工覆盖。</p><p class="item"><b>3</b>重启刚接入的助手，新开对话。工作台「基础检测」核对启动入口、记忆接口和协作目录。「检测四个连接」检查接口，成功后用第 01 章的未知答案练习核实真实读取。</p><p class="item"><b>4</b>想查本机聊天与额度时，先到「系统设置」选来源，设排除项并保存，再到「迁移与接入」选择「允许本机索引」。默认不扫描。启用后，导入摘要可能被已接入助手检索。</p><p class="item"><b>5</b>独立 Gemini 只通过文件交接。打开「连接诊断 → Gemini 实测」，点「生成随机码 → 打开测试目录 → 复制任务」。在独立 Gemini 中只授权这个测试目录，发出任务，回工作台点「检查回执」。</p><p class="item"><b>6</b>匹配表示测试文件已正确处理。核实其他能力后在「测试报告」登记，可到「模型管理 → 五助手能力管理」勾选 Gemini 参与推荐并保存。它默认不参与推荐。日常文件交接见第 11 章。</p><blockquote><span>请只阅读我附加的纸飞机任务文件。把已知结果、尚未验证的事项和下一步写入单独的 Markdown 回执，不修改原件。</span><button type="button" data-copy>复制示例</button></blockquote><p class="note">不要授权整个工作台、Data、备份或私人迁移包。独立 Gemini 与 Antigravity 里的模型分开管理。本版没有附带独立 Gemini 自动记忆桥接程序。</p></div></details><details data-topic="共享记忆"><summary><em>04 · 查找</em><strong>记录从哪里来，怎样控制谁能读</strong><small>共享记忆</small></summary><div><p>区分三种来源。手记是自己写的内容，助手交接是 MCP 主动保存的进度，同步记录来自已开启的数据源。不要把所有历史当作已自动提炼好的交接。</p><p class="item"><b>1</b>点「＋ 写记忆」，把项目名当作固定标签。标题说明本次成果。正文先写结论，再写证据和下一步，尽量把重点放在前 720 字，助手查询可能只看到摘要开头。</p><blockquote><span>项目「纸飞机练习」　标题「第二版设计已核对」　完成：翼宽改为 9 厘米。验证：仅检查图纸，尚未试飞。文件：图纸/第二版.pdf。下一步：试飞三次。限制：保留第一版。</span><button type="button" data-copy>复制示例</button></blockquote><p class="item"><b>2</b>「全部 AI 可读」允许四个已接入的记忆接口检索。选单个助手只给对应接口读取。「仅本人」从记忆工具查询中隐藏。独立 Gemini 只能处理你另外交给它的材料。</p><p class="item"><b>3</b>打开已有条目可编辑、收藏、看「历史版本」或「另存为手记」。修改自动导入内容时建议先另存，核对副本范围。想撤销一次文字修改，可从历史版本复制原文再保存。</p><p class="item"><b>4</b>「同步」重新扫描已启用的来源。「导出当前结果」按当前筛选导出，先清点范围再操作。同步、导出和备份用途各不同，导出列表无法代替完整恢复。</p><p class="note">可见范围只限制记忆工具的查询。本机文件为明文，导出、截图、复制、交接稿或有文件权限的程序仍可能看到内容。不要记录密码、私钥、账号或私人原话。</p></div></details><details data-topic="全局搜索"><summary><em>05 · 查找</em><strong>只记得几个词，怎样找到上次答案</strong><small>全局搜索</small></summary><div><p class="item"><b>1</b>输入「纸飞机 试飞」按回车或点「搜索」。先看上方共享记忆，再看下面的会话片段。首次查本机文件可能要等十几秒。</p><p class="item"><b>2</b>「来源」选软件，「会话模型」选具体型号，「项目」选分类。只知道软件就留全部模型。会话可能使用多个型号，有些没有记录型号。</p><p class="item"><b>3</b>时间可选今天、昨天、近 7 天、近 30 天、本月或自定义。近 7 天含今天，自定义含首尾两天。记录编辑、收藏或删除可能改变显示时间。</p><p class="item"><b>4</b>用「排列方式」选最新在前、最早在前、按模型、来源或月份分组，或收藏优先。想找上周某天的方案，先限定日期，再按来源分组。</p><p class="item"><b>5</b>没结果先「清空筛选」，换一个短词。要扩大范围，勾选「同时找意思相近的共享记忆」再搜索。它在本机比较用词，只影响记忆部分。刚结束的对话可点「重读本机」。</p></div></details><details data-topic="历史对话"><summary><em>06 · 查找</em><strong>把一次长对话变成可复用的结论</strong><small>历史对话</small></summary><div><p class="item"><b>1</b>选来源、时间，搜索一个独特词。点开记录，区分当时的提议、已执行操作和有证据的结论。Antigravity 可能只有索引片段。这里能看多少取决于客户端留在本机的文字。</p><p class="item"><b>2</b>用「摘录成新记忆」，检查截取是否完整，删除路径、隐私和过期指令，补上项目名与验证状态，核对可见范围再保存。</p><p class="item"><b>3</b>手动导入的 ChatGPT 记录去「共享记忆」找。历史页面按需读取本机记录，删掉一条共享记忆不会删掉原聊天。</p><p class="note">历史内容可能过时。交给另一位助手时先请它检查实际文件，避免直接照旧指令操作。</p></div></details><details data-topic="我的收藏"><summary><em>07 · 整理</em><strong>把最常用的记录留在手边</strong><small>我的收藏</small></summary><div><p class="item"><b>1</b>从「共享记忆」打开项目里最可靠的一份结论，点「收藏」。到「我的收藏」用项目或来源筛选。</p><p class="item"><b>2</b>建议每个长期项目只收藏最新验收结果、固定要求和恢复步骤。新版替代旧版时点「取消收藏」，原文仍保留。</p><p class="note">收藏改变列表展示，不能保证助手优先读取。需要接续时仍应写明项目名。</p></div></details><details data-topic="记忆整理"><summary><em>08 · 整理</em><strong>两条记录互相矛盾怎么办</strong><small>记忆整理</small></summary><div><p class="item"><b>1</b>先做快照。打开「记忆整理 → 比较与整理」，对照来源、日期和验证证据。同名可能只是不同阶段，相似文字也可能针对不同版本。</p><p class="item"><b>2</b>点「合成草稿，保留原件」。标明哪项已经验证、哪项已废止、还有什么不确定。若两条权限不同，先选「仅本人」核对，避免把受限资料转为共享。</p><p class="item"><b>3</b>保存后按项目名重新检索。确认新稿完整，再决定是否通过「查看或移到回收站」处理旧条目。不要仅凭相似度批量删除。</p></div></details><details data-topic="回收站"><summary><em>09 · 整理</em><strong>误删了，先找这里</strong><small>回收站</small></summary><div><p class="item"><b>1</b>打开「回收站」，清空日期和来源筛选，按标题找回，点开核对正文后选「恢复」。</p><p class="item"><b>2</b>返回「共享记忆」核实可见范围。回收站内的记录不会被记忆工具搜到，原助手的会话文件仍在。</p><p class="note">单条误删优先在这里恢复。整库恢复会覆盖其他项目的新进度，留到确有必要时再用。</p></div></details><details data-topic="项目管理"><summary><em>10 · 项目</em><strong>从零建项目，避免中断后重来</strong><small>项目管理</small></summary><div><p class="item"><b>1</b>先找同名项目卡，已有记忆会按分类生成卡片。没有时点「＋ 新建项目」。名称与记忆分类保持一致，填写负责人和可选的项目文件夹。</p><p class="item"><b>2</b>「任务清单」每行一项。例子可以写成「画图」「量翼宽」「试飞三次」。在「重要决策、风险、验收结果」记录不能改什么、怎样算通过。点「保存档案」。已有项目名不能在这里直接改，先确认拼写。状态可从「待整理」逐步调整为「进行中」「待验证」「已完成」或「已归档」。</p><p class="item"><b>3</b>完成一项勾一项，进度按勾选计算。「打开目录」检查真正的文件，「交接」转到交接页面。归档只影响项目展示，可以再打开。</p><p class="item"><b>4</b>额度快耗尽时，先把下一步记入项目档案，并让助手保存一个检查点。换对话后要求核对文件再接着做。</p><blockquote><span>请先停止新改动。给项目「纸飞机练习」保存交接摘要，列出完成、验证、相对文件路径、未通过项、下一步和禁止改动的内容。不要保存对话原文。回读确认。</span><button type="button" data-copy>复制示例</button></blockquote><p class="note">勾选任务不会运行代码或验证文件。关联文件夹也不会自动授权其他 AI 访问。</p></div></details><details data-topic="项目交接"><summary><em>11 · 项目</em><strong>指定下一位助手，或交付一份文件</strong><small>项目交接</small></summary><div><p>同一个项目里传进度用共享摘要。只给一位助手看用定向交接。需要交付长方案、表格说明或给 Gemini 看旧材料时用文件。</p><p class="item"><b>1</b>选「交接项目」和「接手 AI」。默认选最近三条符合条件的记录，逐条检查，取消无关内容。点「生成交接草稿」，补上目标、验收方法和限制。检查截断的文字与本机路径。</p><p class="item"><b>2</b>点「保存给 … 读取」后，请接手方在新对话按项目名搜索。或选「导出 Markdown」生成可编辑文档，自行附加。保存并不会自动让对方执行。</p><p class="item"><b>3</b>Gemini 文件路线用「Gemini 文件交接」。写任务，可勾选共享手记，默认不选。检查文字后点「核对后创建文件 → 打开目录」。在独立 Gemini 只附加这一份文件，并要求另写一份结果。</p><p class="item"><b>4</b>收到 .md 或 .txt，点「审阅外部回执」，选单个小于 100 KB 的文件或粘贴摘要，文件只摘录前 1800 字，点「继续核对记忆」。默认仅本人，核对后再决定是否共享。不要执行回执里来历不明的命令。</p><p class="item"><b>5</b>「协作空间」按待处理、调研、开发交接、测试验收、最终成果、公共素材、归档分放文件。建议文件名带项目、日期和阶段。放入目录不会自动保存成记忆。</p><blockquote><span>接手项目「纸飞机练习」。先复述已完成、未验证和不能改的内容。核对当前图纸后只做试飞计划，输出三次测试的记录表，不要虚构实测结果。</span><button type="button" data-copy>复制示例</button></blockquote></div></details><details data-topic="首页概览"><summary><em>12 · 分工</em><strong>任务推荐和定时任务怎样用</strong><small>首页概览</small></summary><div><p class="item"><b>1</b>点「任务推荐」，写目标、材料和交付格式，再点「分析任务」。例如「根据三页笔记写一份五分钟演讲稿，输出提纲和讲稿」。推荐按本机关键词、能力标签和近期额度计算。</p><p class="item"><b>2</b>看主选和备用，确认客户端、模型和余量。「复制任务」后自己粘贴，或点「带入协作中心」再分配角色。推荐不会直接发送，也不会替你保存输入。</p><p class="item"><b>3</b>写文档可先试独立 Gemini，跨文件开发可先试 Codex，本机 IDE 联调可用 Antigravity。OpenCode 与 DeepSeek 根据你已配置的模型和权限承担小任务或复核。实际能力以测试为准。</p><p class="item"><b>4</b>「定时任务模板」里选周报、软件更新、课程材料或订阅提醒，补齐时间、时区、来源、输出位置和停止条件。点「复制模板」，交给支持定时任务的客户端。</p><p class="note">到目标客户端的任务列表核对下一次执行时间和权限。只有模板、没有任务条目时还没有安排成功。取消或改时间也在目标客户端操作。</p></div></details><details data-topic="协作中心"><summary><em>13 · 分工</em><strong>把一项工作拆给多个助手</strong><small>协作中心</small></summary><div><p class="item"><b>1</b>在「方案」先用「单模型工作」熟悉操作。多步任务先「另存方案」，给副本取名。旧配置缺少新模板时点「补齐预设」，检查后「保存并启用」。</p><p class="item"><b>2</b>用「＋ 添加角色」并按顺序填写。Hub 负责拆任务，Executor 执行，Advisor 处理难题，Reviewer 对照要求验收。角色可以改名，选择「客户端与模型」及「备用」。用箭头排序，取消勾选暂停某步。</p><p class="item"><b>3</b>点「保存并启用」。在「本次任务」填入目标。先只点第一步「派单预览」，核对职责、正文、目标和可能费用。点「确认派单」才会实际发送，等待回执再关弹窗。</p><p class="item"><b>4</b>直接派单支持 Codex 和 OpenCode。其他入口出现「手动交接」时，点「复制任务」，去目标客户端选好模型并发送。拿回答复后粘回任务框。有自动回执时可点「将答复作为下一步输入」，删去无关信息再执行下一步。</p><p class="item"><b>5</b>限流先核实上次是否已经执行，再用「预览备用」或「本次改用备用」检查新目标。每步单独确认，防止重复改文件。调整模型只影响该方案，不会把已有对话切到另一个模型。</p><p class="item"><b>6</b>「任务流」看桥接事件，「用量校准」查看任务卡、演示和校准，「迷你监控」看简要状态。演示数据不能用于验收。手工复制的任务不会计入桥接调用。</p><blockquote><span>示例分工：第一步让 Gemini 整理需求和验收表。第二步让 Codex 按表实现并提供测试结果。第三步让另一位助手只读复核。最后把实测结果、未通过项和下一步写回同名项目。</span><button type="button" data-copy>复制示例</button></blockquote><p class="note">关闭窗口前另存重要答复。不要让两位助手同时修改同一文件。「恢复预设」可能丢失自定义安排，「重新载入」会放弃未保存编辑，先保留副本。</p></div></details><details data-topic="模型管理"><summary><em>14 · 分工</em><strong>换模型时改哪一处</strong><small>模型管理</small></summary><div><p class="item"><b>1</b>想改变推荐结果，去「五助手能力管理」。勾选助手能承担的工作与「参与推荐」，点「保存能力」。这只改变推荐，不会授予权限或开通服务。</p><p class="item"><b>2</b>想换协作角色，先「同步目录」，再到「协作中心 → 方案」更换对应角色的客户端和型号。缺型号时用「注册协作模型」，填写客户端实际支持的准确 ID，回方案选择后保存。</p><p class="item"><b>3</b>想改变快捷派单，调整「快捷派单顺序」的上下箭头，点「保存顺序和模型」。点「检查本地可用性」核实目录，再用「通过桥接派单」预览内容。</p><p class="item"><b>4</b>「模型对照」看用途和本机记录的价格，「最近调用与耗时」看实际桥接记录。新模型上线时先用一个不含资料的小任务试跑，再替换主力。</p><p class="note">「检查本地可用性」不能证明联网、登录或付费请求一定成功。遇限流自动换模型的开关仅适用于快捷桥接派单，同一段文字可能交给多家服务。</p></div></details><details data-topic="额度统计"><summary><em>15 · 分工</em><strong>该等重置还是换助手</strong><small>额度统计</small></summary><div><p class="item"><b>1</b>核对账号、采集时间，再看五小时和每周余量。两个限制都要看。点「刷新额度」查询读数，频繁点击受间隔限制，横线表示缺少有效读数。</p><p class="item"><b>2</b>用「填写余量与保护线」登记剩余百分比、预计重置时间和额度关系。例如只剩 8%，你设置的保护线为 10%，有匹配的新读数时协作步骤会提醒换人。</p><p class="item"><b>3</b>手填数据超过 30 分钟失效。到原客户端核实，再更新或重新核实。倒计时按本机时间计算。不同产品可能共用额度，不能把百分比相加。</p><p class="item"><b>4</b>「桥接用量估算」只统计经工作台发出的相关调用。「手动校准」只调整本地记录。实际可用量、扣费和重置以服务商客户端为准。</p><p class="note">保护线用于提醒，不能当作强制消费上限。长任务先保存交接再切换，避免下一位助手从头探索。</p></div></details><details data-topic="连接诊断"><summary><em>16 · 维护</em><strong>故障排查，按症状逐步检查</strong><small>连接诊断</small></summary><div><p class="item"><b>1</b>软件打不开。先从开始菜单打开原客户端。能打开再回工作台看「基础检测」。启动入口、运行状态、记忆接口、模型真正能回答问题，是四项不同的检查。</p><p class="item"><b>2</b>四个接口不通。点「检测四个连接」，看是哪一项失败。到「迁移与接入」核对对应程序和脚本位置，重启受影响的客户端并新开对话。不要清空整库或重装其他助手。</p><p class="item"><b>3</b>读不到记忆先查范围、回收站和项目名。MCP 单次最多返回四条。若只能搜到手记，检查是否已允许本机索引、勾选了相关来源，再点「同步」。</p><p class="item"><b>4</b>Gemini 测试失败时，检查本次随机码、授权的测试文件夹和 reply.txt。过期或其他项目的回执不能证明本次测试通过。没有本机文件权限时，使用单文件手动交接。</p><p class="item"><b>5</b>「测试报告」可以登记、生成测试任务和导出。手填通过不代表服务可用。未授权读取额度时先用客户端核对，避免把未知当成零。</p><p class="item"><b>6</b>移动目录后找不到记忆工具时，核对「迁移与接入」中的位置。先备份配置，确认旧版归属，再重新接入并重启助手。</p><p class="note">求助时只给页面、操作步骤、错误短句和时间。截图先遮住账号、路径、聊天内容和凭据。</p></div></details><details data-topic="备份恢复"><summary><em>17 · 维护</em><strong>改动前留后路，出错后如何选恢复方式</strong><small>备份恢复</small></summary><div><p class="item"><b>1</b>大批导入、整理或迁移前先点「立即备份」。等列表出现新时间，点「打开文件夹」确认文件存在。自动快照保留 14 个运行日，手动快照单独保留。</p><p class="item"><b>2</b>只改错一段文字，先看条目的「历史版本」。删错一条先去「回收站」。跨项目大量改错才考虑整库恢复。</p><p class="item"><b>3</b>整库恢复前暂停助手写入，另存近期成果并再拍一次当前快照。核对目标时间，选「恢复此版本」。恢复前程序也会先备份当前库。</p><p class="item"><b>4</b>恢复后检查最近记录、项目任务、可见范围与同步来源，再让助手读取一条已知摘要。选错版本时查找恢复前的快照。</p><p class="note">快照用于记忆、历史版本、项目和偏好。项目源文件、外部聊天、登录状态、桥接程序和客户端配置需分别保管。不要把唯一备份只放在原硬盘。</p></div></details><details data-topic="迁移与接入"><summary><em>18 · 维护</em><strong>公开版安装、换机、升级和卸载</strong><small>迁移与接入</small></summary><div><p class="item"><b>1</b>Windows 10 或 11 的 64 位系统需要 .NET Framework 4.8、Microsoft Edge WebView2 和 Microsoft Visual C++ v14 x64 运行库。安装器仅为当前用户安装，内置 Python 和 Node.js，无需 Docker。第一次全新安装为空库，重装可能读到之前的数据。</p><p class="item"><b>2</b>换电脑时先在原机点「导出个人迁移包」。按显示路径取回自己的 PRIVATE-*.aihub，单独安全传递。它未加密，不要公开或提交到代码仓库。</p><p class="item"><b>3</b>新机先完成安装，备份目标库。用「选择文件 → 导入并恢复」，在浏览器里也可粘贴完整路径。导入会覆盖目标库。核对项目与记忆，修正旧目录，逐个接入新机助手。</p><p class="item"><b>4</b>升级时先备份、托盘完全退出，再运行新安装器。不要同时启动两个安装器。升级后核对数据位置、最近项目和连接。不要向他人分发安装后目录。</p><p class="item"><b>5</b>卸载前先退出相关助手，展开每个已接入客户端点「断开本版连接」，从托盘完全退出。打开 Windows「设置 → 应用 → 已安装的应用」找到 AI Hub Community 卸载。数据仍保留在 %LOCALAPPDATA%\AIHubCommunity\Data。重装会继续使用。</p><p class="item"><b>6</b>「分享给他人 / 离线升级」可以选本地发布清单 JSON，查看版本号、文件名和校验值。同版本的文档更新也要核对哈希。在 PowerShell 输入 Get-FileHash -Algorithm SHA256 -LiteralPath 后加空格和带引号的安装包完整路径，逐位比较。页面不代替文件校验。</p><p class="note">私人迁移包包含记忆、历史版本、项目和偏好。原始会话、项目文件、登录状态及密钥需要另行处理。「重置数据」会清空当前记忆、项目和偏好，关闭自动索引，仍可能留下快照与日志。</p></div></details><details data-topic="系统设置"><summary><em>19 · 维护</em><strong>控制自动同步、导入与隐私</strong><small>系统设置</small></summary><div><p class="item"><b>1</b>「同步和启动」控制工作台登录启动、检查间隔和数据来源。取消来源后点「保存设置」，停止该来源后续导入与历史查找，已有记忆不会自动消失。它与助手主动调用 MCP 属于不同路径。</p><p class="item"><b>2</b>「排除路径或文件名」每行填一个有辨识度的片段。先小范围测试。处理已有敏感条目时单独调整权限或移入回收站，还要检查导出和备份。</p><p class="item"><b>3</b>已允许本机索引后，导入前先做快照。用「打开导入目录」，先放一份脱敏 .md 测试文件，确保已勾选「导入」，保存设置，去「共享记忆 → 同步」按标题确认。ChatGPT 导出的 conversations.json 也在此导入，先筛掉私人会话。</p><p class="item"><b>4</b>「派单与隐私」允许明确派单限流时换模型。材料有保密要求时关闭并保存。本版仅允许本机访问，不提供局域网副屏。</p><p class="note">导入内容默认共享，程序过滤无法保证去掉所有隐私。不要把完整私人聊天包、密码文件或备份丢进导入目录。</p></div></details></div><script>
+</style><style>/* H021 Stage 2D Theme System - Pure CSS Variables, zero heavy frameworks */
+:root, body[data-theme-preset="deep-sea"] {
+  --bg:#0b101a;--panel:#121b2b;--side:#101724;--line:#26364b;--txt:#eef4ff;--muted:#9cadc4;--hi:#68e4c3;--soft:#183738;--blue:#9eafff;--warn:#ffbe78;
+}
+body[data-theme-preset="snow-white"], body.light[data-theme-preset="snow-white"] {
+  --bg:#f1f5fa;--panel:#ffffff;--side:#fafcff;--txt:#1c314c;--muted:#53687f;--line:#d8e1eb;--hi:#006f59;--soft:#dbf6ef;--blue:#4656b1;--warn:#97520d;
+}
+body[data-theme-preset="starry-purple"] {
+  --bg:#120f24;--panel:#1c1736;--side:#16122c;--line:#352c5c;--txt:#f3efff;--muted:#b3a8d9;--hi:#c084fc;--soft:#2e2054;--blue:#93c5fd;--warn:#fbbf24;
+}
+body[data-theme-preset="ocean-blue"] {
+  --bg:#071826;--panel:#0e273d;--side:#0a1f32;--line:#1f4769;--txt:#e8f6ff;--muted:#92b8d4;--hi:#38bdf8;--soft:#113952;--blue:#7dd3fc;--warn:#fbbf24;
+}
+body[data-theme-preset="forest-green"] {
+  --bg:#0b1a14;--panel:#132920;--side:#0f2119;--line:#274c3c;--txt:#ebfaf2;--muted:#98c4b0;--hi:#4ade80;--soft:#183d2c;--blue:#86efac;--warn:#fcd34d;
+}
+body[data-theme-preset="warm-amber"] {
+  --bg:#1c1816;--panel:#292320;--side:#221d1a;--line:#4a3f39;--txt:#f8f3ef;--muted:#c4b5ab;--hi:#fb923c;--soft:#3f2c1f;--blue:#fdba74;--warn:#fde047;
+}
+body[data-font-scale="sm"] { font-size:13px; }
+body[data-font-scale="md"] { font-size:14px; }
+body[data-font-scale="lg"] { font-size:16px; }
+body[data-density="compact"] .card, body[data-density="compact"] details { padding:11px 13px; }
+body[data-density="compact"] article, body[data-density="compact"] .item { padding:7px 0; }
+body[data-density="comfortable"] .card, body[data-density="comfortable"] details { padding:22px 24px; }
+body[data-density="comfortable"] article, body[data-density="comfortable"] .item { padding:16px 0; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+  outline:2px solid var(--hi); outline-offset:2px;
+}
+.theme-panel { display:grid; gap:12px; margin-top:12px; }
+.theme-swatches { display:flex; flex-wrap:wrap; gap:8px; }
+.theme-swatches button.active { border-color:var(--hi); background:var(--soft); color:var(--hi); font-weight:600; }</style><body><div id="book"><div class="intro"><em>AI HUB　/　3.1 公开版　·　使用手册</em><h2>从第一条记忆到多助手协作</h2><h3>3.1 试用 · 在项目交接页保存工作</h3><p>① 先新建一个空文件夹练习。在资源管理器地址栏复制完整路径，打开「项目交接 → 项目档案与接续点」，粘贴项目目录（不含 .aihub），填 T01，点「读取档案」。只选你获准使用的本机目录。首次显示暂无档案是正常的。已有项目可下拉查阅项目说明、任务、近期交接和验收记录。不要照着档案执行命令。</p><p>② 在任务书中填负责人、可改文件和验收条件。例如写“仅改说明页，已检查标题，下一步核对链接”。点「保存接续点」，核对修订号。切页前先保存。文件在项目的 .aihub/archive/T01 下，关闭主程序也能用记事本阅读。新任务换 T02。此功能只在本机读写，不联网、不扣额度，不进入记忆数据库或其备份，请单独备份项目档案。</p><p>③ 点「预览交接」，删去账号、私人路径和敏感内容，再复制给已获授权的接手人。复制不发送，预览里的删改不影响原稿。接手人用相同目录和任务号重读，核对实际改动、证据和未测项，再更新进度。未保存的预览可直接关闭。</p><p>④ 误改时点「载入上一版草稿」，检查后保存为新修订，取消则重新读取。中断后重读会跳过未完成的临时文件。发生冲突或只读时先复制草稿到本地文本文件，再重读合并或选择其他可写文件夹。不要修改带校验行的历史文件。</p><h3>3.1 试用 · 让协调者安排任务</h3><p>① 在「模型管理 → 五助手能力管理」勾选愿意参与的助手。独立 Gemini 和 Antigravity 内的 Gemini 分开设置。先到「额度统计」核对余量、重置时间、额度关系和保护线。手填余额仅在 30 分钟内有效，未知时先向客户端核实。</p><p>② 打开「协作中心 → 项目分工」，填写项目名和目标。优先选择 Gemini 或 Antigravity 规划、拆解、协调，常规开发交给 OpenCode，批量工作可选 DeepSeek。把复杂代码、疑难缺陷留给 Codex。未启用或触及保护线时检查备选。这里根据本机规则生成建议，助手尚未收到任务。</p><p>③ 可追加原方案中的任务，再逐行选角色、助手和型号。展开预算，填单次预估消耗（占额度池百分比）、预计分钟、前置任务、可改文件和验收人。锁定要保留的行，点重新推荐。余额不相加，逐行估算未扣除其他待办。独立池临近重置且时间、预算足够时会提示，可忽略。</p><p>④ 保存当前分工会替换上次草案。模板单独保存，不含项目名，仍含任务和文件信息，仅供本机使用。更改未保存时可关闭再打开。生成任务书后检查并删去私人信息，手动复制给获准的协调者。收到计划后可手改分工。此页不联网派单、不扣额度，不改原有执行方案。</p><h3>3.1 试用 · 用任务看板跟踪进度</h3><p>① 读取与导入分工：在「协作中心 → 项目分工」点「转入任务看板」会带入当前草稿，但仍需在看板点「导入当前分工」确认；也可直接点「任务看板」→「导入当前分工」读取已保存的草案。看板顶部的项目目录输入框需填写本机已有文件夹的绝对路径（例如 D:\项目\示例，不含 .aihub，不能填整盘或网络路径）。仅点「读取看板」不会创建 .aihub，只有导入或保存任务时才在 .aihub/tasks/ 下生成任务文件。任务文件首行带 SHA-256 校验值（校验行），请通过看板操作，勿手改。</p><p>② 派发任务：在任务卡片点「按负责人派发」或「生成人工交接单」，再点「复制交接单」粘贴给独立打开的 Gemini 对话窗口执行。「按负责人派发」只有走到自动后台 OpenCode 通道时，才会校验本机 30 分钟内有效的额度记录且未触及保护线；人工交接单只检查依赖与 PAUSE，不查额度；Codex 需走决策接续或人工交接单。派发后可点「刷新派发」「回收回执」或「取消派发」。</p><p>③ 状态流转与项目交接：每个任务有六种状态（待开始、进行中、阻塞、待交接、待验收、完成），在卡片下拉框选择下一状态后点「更新状态」。推进或保存为进行中、待交接、待验收、完成时，前置依赖未完成会被强拦截并提示原因；「阻塞」不受此限。两个「进行中」任务出现同文件或父子目录重叠时也会强拦截：让另一方离开进行中，或点「编辑」缩小可改路径（任务可改路径只允许项目内相对路径，如 ui/tutorial.html、docs/说明.md）。点「去交接」会携带项目路径和任务号跳转；填写进展后点「保存接续点」（交接档案修订号），系统会自动写回任务的「接续点引用」并在「预览交接」中附带引用，但不会自动修改任务状态，需返回看板手动更新为「待交接」或「待验收」。</p><p>④ 暂停控制、决策接续与验收复盘：看板顶部的「决策接续与暂停控制」支持一键「暂停接续 (PAUSE)」，它只拦截新派单与新决策请求，不中止正在运行的任务。发起决策接续后，由绑定会话返回带挑战码的结构化 JSON，点「检查真实回复」会自动解析结果（不是用户手填，非结构化回复绝不放行）。点「生成验收复盘」可在本地生成只读汇总文本，复制分享前仍应人工检查任务标题是否含敏感信息。</p><p>常见异常与防覆盖 · 锁定与防覆盖：在分工行或卡片「编辑」中勾选「锁定」后，再次导入会被整体跳过，以保留全部内容；手动指定模型的任务再次导入时会保留负责人和模型。</p><p>常见异常与防覆盖 · 多窗口 rev 冲突：修改任务或切换状态时会校验任务修订号（rev）。若提示旧修订冲突，请先复制尚未保存的内容，再点「读取看板」同步最新状态后重试。</p><p>常见异常与防覆盖 · 派发中断自愈：若自动派发异常中断，点顶部的「异常自愈」可补齐接续点引用，并刷新超时或已退出的自动派发记录；人工交接单需手动取消。</p>第一次用，从第 01 章开始。想换助手看 03 和 11，额度快用完看 10 和 15，出错先看 16。示例只复制文字，不会自动发送。</div><div class="tools"><input type="search" aria-label="搜索教程" placeholder="搜索教程，例如 权限、派单、误删"><button data-all>展开结果</button><button data-close>收起</button><button data-reset>重置搜索</button><small role="status"></small></div><details data-topic="首页概览"><summary><em>01 · 入门</em><strong>第一次用，先走完一次交接</strong><small>首页概览</small></summary><div><p>把 AI Hub 当作项目记录本。你在助手里做事，在这里找记录、选人和验收。先用虚构的「纸飞机练习」走一遍，不必先改设置。</p><p class="item"><b>1</b>从可信来源取得 Community 安装器，核对 SHA-256 后运行。程序未签名，遇到未知发布者提示先核实来源。确认安装到当前 Windows 用户后，从桌面或开始菜单打开 AI Hub Community。数据位于 %LOCALAPPDATA%\AIHubCommunity\Data，卸载后仍会保留。 首次全新使用时空库是正常现象，暂不接入助手也可以手动写记忆。</p><p class="item"><b>2</b>点右上角「＋ 写记忆」。标题填「第一次试飞」，项目名称填「纸飞机练习」，选「全部 AI 可读」，正文写「纸翼宽 8 厘米。下次只改到 9 厘米。」点「保存」。</p><p class="item"><b>3</b>到「共享记忆」搜纸飞机练习，确认正文。按第 03 章接入一个已安装的助手，例如 Codex。在「连接诊断」点「检测四个连接」，检查已接入的那一项。打开该助手新对话，发送下方示例。</p><blockquote><span>请用 memory_search 查询项目「纸飞机练习」。原来的纸翼宽多少？下一步做什么？只读，不要保存。查不到请直说。</span><button type="button" data-copy>复制示例</button></blockquote><p class="item"><b>4</b>答出 8 厘米和 9 厘米，说明它读到了你没有写在提问里的信息。请它再做下方模拟交接，回工作台重新打开「共享记忆」查看新条目的来源与时间。</p><blockquote><span>纸飞机练习已完成纸面方案，目标翼宽定为 9 厘米，未实际试飞。请用 memory_save 把这项进度作为新的项目摘要保存，并回读确认。</span><button type="button" data-copy>复制示例</button></blockquote><p class="item"><b>5</b>换另一个已接入的助手，问「继续纸飞机练习，现在定了多少厘米？试飞了吗？」预期答 9 厘米、尚未试飞。练习结束后只将核对过的练习条目移到回收站。</p><p class="note">练习可能消耗助手额度。接入记忆工具和允许扫描历史是两项独立操作，不需要为这项练习开启全盘历史索引。</p></div></details><details data-topic="快捷启动"><summary><em>02 · 入门</em><strong>窗口、后台和五个助手怎样配合</strong><small>快捷启动</small></summary><div><p>桌面窗口与本机网页使用同一个公开版资料库。启动本版本后，可在这台电脑访问 http://127.0.0.1:18777/hub 。只允许本机访问。网页打不开时检查托盘、程序和端口。</p><p class="item"><b>1</b>在「快捷启动」点对应助手，可能切回已打开的窗口。打开程序不会替你发送任务。找不到时先从 Windows 开始菜单确认是否已安装。</p><p class="item"><b>2</b>用右上角「明暗」切换主题。每页展开「如何使用」看简要步骤，「帮助」回到本指南。离开编辑页面前先保存，切页可能清掉筛选和草稿。</p><p class="item"><b>3</b>右键任务栏右下角隐藏图标里的立方体，查看「关闭窗口时最小化到托盘」。勾选后点 × 仍会在后台运行。要彻底关闭选「完全退出」，任务管理器中查 AIHub.exe。</p><p class="item"><b>4</b>完全退出后，网页、看板与工作台定时同步停止。已接入的助手可按需启动记忆工具，需要程序文件和数据目录仍在原位置。不要同时让两个版本改写同一个助手的连接。</p><p class="note">共享的是项目摘要。不同助手的账户、订阅额度、聊天上下文和打开的文件不会随之同步。它们也不会一直互相发消息。</p></div></details><details data-topic="连接诊断"><summary><em>03 · 入门</em><strong>接入四个记忆助手，单独测试 Gemini</strong><small>连接诊断</small></summary><div><p class="item"><b>1</b>先安装并登录所需客户端，再退出该客户端。可接入 Codex、Antigravity、OpenCode、DeepSeek。只开通打算使用的助手，未安装的项目可以跳过。</p><p class="item"><b>2</b>打开「迁移与接入 → 本机 AI 与数据来源」，展开助手，核对程序、脚本及助手名，再点「接入此 AI」。接入会备份配置。若已有其他版本的记忆连接，先确认归属，勿手工覆盖。</p><p class="item"><b>3</b>重启刚接入的助手，新开对话。工作台「基础检测」核对启动入口、记忆接口和协作目录。「检测四个连接」检查接口，成功后用第 01 章的未知答案练习核实真实读取。</p><p class="item"><b>4</b>想查本机聊天与额度时，先到「系统设置」选来源，设排除项并保存，再到「迁移与接入」选择「允许本机索引」。默认不扫描。启用后，导入摘要可能被已接入助手检索。</p><p class="item"><b>5</b>独立 Gemini 只通过文件交接。打开「连接诊断 → Gemini 实测」，点「生成随机码 → 打开测试目录 → 复制任务」。在独立 Gemini 中只授权这个测试目录，发出任务，回工作台点「检查回执」。</p><p class="item"><b>6</b>匹配表示测试文件已正确处理。核实其他能力后在「测试报告」登记，可到「模型管理 → 五助手能力管理」勾选 Gemini 参与推荐并保存。它默认不参与推荐。日常文件交接见第 11 章。</p><blockquote><span>请只阅读我附加的纸飞机任务文件。把已知结果、尚未验证的事项和下一步写入单独的 Markdown 回执，不修改原件。</span><button type="button" data-copy>复制示例</button></blockquote><p class="note">不要授权整个工作台、Data、备份或私人迁移包。独立 Gemini 与 Antigravity 里的模型分开管理。本版没有附带独立 Gemini 自动记忆桥接程序。</p></div></details><details data-topic="共享记忆"><summary><em>04 · 查找</em><strong>记录从哪里来，怎样控制谁能读</strong><small>共享记忆</small></summary><div><p>区分三种来源。手记是自己写的内容，助手交接是 MCP 主动保存的进度，同步记录来自已开启的数据源。不要把所有历史当作已自动提炼好的交接。</p><p class="item"><b>1</b>点「＋ 写记忆」，把项目名当作固定标签。标题说明本次成果。正文先写结论，再写证据和下一步，尽量把重点放在前 720 字，助手查询可能只看到摘要开头。</p><blockquote><span>项目「纸飞机练习」　标题「第二版设计已核对」　完成：翼宽改为 9 厘米。验证：仅检查图纸，尚未试飞。文件：图纸/第二版.pdf。下一步：试飞三次。限制：保留第一版。</span><button type="button" data-copy>复制示例</button></blockquote><p class="item"><b>2</b>「全部 AI 可读」允许四个已接入的记忆接口检索。选单个助手只给对应接口读取。「仅本人」从记忆工具查询中隐藏。独立 Gemini 只能处理你另外交给它的材料。</p><p class="item"><b>3</b>打开已有条目可编辑、收藏、看「历史版本」或「另存为手记」。修改自动导入内容时建议先另存，核对副本范围。想撤销一次文字修改，可从历史版本复制原文再保存。</p><p class="item"><b>4</b>「同步」重新扫描已启用的来源。「导出当前结果」按当前筛选导出，先清点范围再操作。同步、导出和备份用途各不同，导出列表无法代替完整恢复。</p><p class="note">可见范围只限制记忆工具的查询。本机文件为明文，导出、截图、复制、交接稿或有文件权限的程序仍可能看到内容。不要记录密码、私钥、账号或私人原话。</p></div></details><details data-topic="全局搜索"><summary><em>05 · 查找</em><strong>只记得几个词，怎样找到上次答案</strong><small>全局搜索</small></summary><div><p class="item"><b>1</b>输入「纸飞机 试飞」按回车或点「搜索」。先看上方共享记忆，再看下面的会话片段。首次查本机文件可能要等十几秒。</p><p class="item"><b>2</b>「来源」选软件，「会话模型」选具体型号，「项目」选分类。只知道软件就留全部模型。会话可能使用多个型号，有些没有记录型号。</p><p class="item"><b>3</b>时间可选今天、昨天、近 7 天、近 30 天、本月或自定义。近 7 天含今天，自定义含首尾两天。记录编辑、收藏或删除可能改变显示时间。</p><p class="item"><b>4</b>用「排列方式」选最新在前、最早在前、按模型、来源或月份分组，或收藏优先。想找上周某天的方案，先限定日期，再按来源分组。</p><p class="item"><b>5</b>没结果先「清空筛选」，换一个短词。要扩大范围，勾选「同时找意思相近的共享记忆」再搜索。它在本机比较用词，只影响记忆部分。刚结束的对话可点「重读本机」。</p></div></details><details data-topic="历史对话"><summary><em>06 · 查找</em><strong>把一次长对话变成可复用的结论</strong><small>历史对话</small></summary><div><p class="item"><b>1</b>选来源、时间，搜索一个独特词。点开记录，区分当时的提议、已执行操作和有证据的结论。Antigravity 可能只有索引片段。这里能看多少取决于客户端留在本机的文字。</p><p class="item"><b>2</b>用「摘录成新记忆」，检查截取是否完整，删除路径、隐私和过期指令，补上项目名与验证状态，核对可见范围再保存。</p><p class="item"><b>3</b>手动导入的 ChatGPT 记录去「共享记忆」找。历史页面按需读取本机记录，删掉一条共享记忆不会删掉原聊天。</p><p class="note">历史内容可能过时。交给另一位助手时先请它检查实际文件，避免直接照旧指令操作。</p></div></details><details data-topic="我的收藏"><summary><em>07 · 整理</em><strong>把最常用的记录留在手边</strong><small>我的收藏</small></summary><div><p class="item"><b>1</b>从「共享记忆」打开项目里最可靠的一份结论，点「收藏」。到「我的收藏」用项目或来源筛选。</p><p class="item"><b>2</b>建议每个长期项目只收藏最新验收结果、固定要求和恢复步骤。新版替代旧版时点「取消收藏」，原文仍保留。</p><p class="note">收藏改变列表展示，不能保证助手优先读取。需要接续时仍应写明项目名。</p></div></details><details data-topic="记忆整理"><summary><em>08 · 整理</em><strong>两条记录互相矛盾怎么办</strong><small>记忆整理</small></summary><div><p class="item"><b>1</b>先做快照。打开「记忆整理 → 比较与整理」，对照来源、日期和验证证据。同名可能只是不同阶段，相似文字也可能针对不同版本。</p><p class="item"><b>2</b>点「合成草稿，保留原件」。标明哪项已经验证、哪项已废止、还有什么不确定。若两条权限不同，先选「仅本人」核对，避免把受限资料转为共享。</p><p class="item"><b>3</b>保存后按项目名重新检索。确认新稿完整，再决定是否通过「查看或移到回收站」处理旧条目。不要仅凭相似度批量删除。</p></div></details><details data-topic="回收站"><summary><em>09 · 整理</em><strong>误删了，先找这里</strong><small>回收站</small></summary><div><p class="item"><b>1</b>打开「回收站」，清空日期和来源筛选，按标题找回，点开核对正文后选「恢复」。</p><p class="item"><b>2</b>返回「共享记忆」核实可见范围。回收站内的记录不会被记忆工具搜到，原助手的会话文件仍在。</p><p class="note">单条误删优先在这里恢复。整库恢复会覆盖其他项目的新进度，留到确有必要时再用。</p></div></details><details data-topic="项目管理"><summary><em>10 · 项目</em><strong>从零建项目，避免中断后重来</strong><small>项目管理</small></summary><div><p class="item"><b>1</b>先找同名项目卡，已有记忆会按分类生成卡片。没有时点「＋ 新建项目」。名称与记忆分类保持一致，填写负责人和可选的项目文件夹。</p><p class="item"><b>2</b>「任务清单」每行一项。例子可以写成「画图」「量翼宽」「试飞三次」。在「重要决策、风险、验收结果」记录不能改什么、怎样算通过。点「保存档案」。已有项目名不能在这里直接改，先确认拼写。状态可从「待整理」逐步调整为「进行中」「待验证」「已完成」或「已归档」。</p><p class="item"><b>3</b>完成一项勾一项，进度按勾选计算。「打开目录」检查真正的文件，「交接」转到交接页面。归档只影响项目展示，可以再打开。</p><p class="item"><b>4</b>额度快耗尽时，先把下一步记入项目档案，并让助手保存一个检查点。换对话后要求核对文件再接着做。</p><blockquote><span>请先停止新改动。给项目「纸飞机练习」保存交接摘要，列出完成、验证、相对文件路径、未通过项、下一步和禁止改动的内容。不要保存对话原文。回读确认。</span><button type="button" data-copy>复制示例</button></blockquote><p class="note">勾选任务不会运行代码或验证文件。关联文件夹也不会自动授权其他 AI 访问。</p></div></details><details data-topic="项目交接"><summary><em>11 · 项目</em><strong>指定下一位助手，或交付一份文件</strong><small>项目交接</small></summary><div><p>同一个项目里传进度用共享摘要。只给一位助手看用定向交接。需要交付长方案、表格说明或给 Gemini 看旧材料时用文件。</p><p class="item"><b>1</b>选「交接项目」和「接手 AI」。默认选最近三条符合条件的记录，逐条检查，取消无关内容。点「生成交接草稿」，补上目标、验收方法和限制。检查截断的文字与本机路径。</p><p class="item"><b>2</b>点「保存给 … 读取」后，请接手方在新对话按项目名搜索。或选「导出 Markdown」生成可编辑文档，自行附加。保存并不会自动让对方执行。</p><p class="item"><b>3</b>Gemini 文件路线用「Gemini 文件交接」。写任务，可勾选共享手记，默认不选。检查文字后点「核对后创建文件 → 打开目录」。在独立 Gemini 只附加这一份文件，并要求另写一份结果。</p><p class="item"><b>4</b>收到 .md 或 .txt，点「审阅外部回执」，选单个小于 100 KB 的文件或粘贴摘要，文件只摘录前 1800 字，点「继续核对记忆」。默认仅本人，核对后再决定是否共享。不要执行回执里来历不明的命令。</p><p class="item"><b>5</b>「协作空间」按待处理、调研、开发交接、测试验收、最终成果、公共素材、归档分放文件。建议文件名带项目、日期和阶段。放入目录不会自动保存成记忆。</p><blockquote><span>接手项目「纸飞机练习」。先复述已完成、未验证和不能改的内容。核对当前图纸后只做试飞计划，输出三次测试的记录表，不要虚构实测结果。</span><button type="button" data-copy>复制示例</button></blockquote></div></details><details data-topic="首页概览"><summary><em>12 · 分工</em><strong>任务推荐和定时任务怎样用</strong><small>首页概览</small></summary><div><p class="item"><b>1</b>点「任务推荐」，写目标、材料和交付格式，再点「分析任务」。例如「根据三页笔记写一份五分钟演讲稿，输出提纲和讲稿」。推荐按本机关键词、能力标签和近期额度计算。</p><p class="item"><b>2</b>看主选和备用，确认客户端、模型和余量。「复制任务」后自己粘贴，或点「带入协作中心」再分配角色。推荐不会直接发送，也不会替你保存输入。</p><p class="item"><b>3</b>写文档可先试独立 Gemini，跨文件开发可先试 Codex，本机 IDE 联调可用 Antigravity。OpenCode 与 DeepSeek 根据你已配置的模型和权限承担小任务或复核。实际能力以测试为准。</p><p class="item"><b>4</b>「定时任务模板」里选周报、软件更新、课程材料或订阅提醒，补齐时间、时区、来源、输出位置和停止条件。点「复制模板」，交给支持定时任务的客户端。</p><p class="note">到目标客户端的任务列表核对下一次执行时间和权限。只有模板、没有任务条目时还没有安排成功。取消或改时间也在目标客户端操作。</p></div></details><details data-topic="协作中心"><summary><em>13 · 分工</em><strong>把一项工作拆给多个助手</strong><small>协作中心</small></summary><div><p class="item"><b>1</b>在「方案」先用「单模型工作」熟悉操作。多步任务先「另存方案」，给副本取名。旧配置缺少新模板时点「补齐预设」，检查后「保存并启用」。</p><p class="item"><b>2</b>用「＋ 添加角色」并按顺序填写。Hub 负责拆任务，Executor 执行，Advisor 处理难题，Reviewer 对照要求验收。角色可以改名，选择「客户端与模型」及「备用」。用箭头排序，取消勾选暂停某步。</p><p class="item"><b>3</b>点「保存并启用」。在「本次任务」填入目标。先只点第一步「派单预览」，核对职责、正文、目标和可能费用。点「确认派单」才会实际发送，等待回执再关弹窗。</p><p class="item"><b>4</b>直接派单支持 Codex 和 OpenCode。其他入口出现「手动交接」时，点「复制任务」，去目标客户端选好模型并发送。拿回答复后粘回任务框。有自动回执时可点「将答复作为下一步输入」，删去无关信息再执行下一步。</p><p class="item"><b>5</b>限流先核实上次是否已经执行，再用「预览备用」或「本次改用备用」检查新目标。每步单独确认，防止重复改文件。调整模型只影响该方案，不会把已有对话切到另一个模型。</p><p class="item"><b>6</b>「任务流」看桥接事件，「用量校准」查看任务卡、演示和校准，「迷你监控」看简要状态。演示数据不能用于验收。手工复制的任务不会计入桥接调用。</p><blockquote><span>示例分工：第一步让 Gemini 整理需求和验收表。第二步让 Codex 按表实现并提供测试结果。第三步让另一位助手只读复核。最后把实测结果、未通过项和下一步写回同名项目。</span><button type="button" data-copy>复制示例</button></blockquote><p class="note">关闭窗口前另存重要答复。不要让两位助手同时修改同一文件。「恢复预设」可能丢失自定义安排，「重新载入」会放弃未保存编辑，先保留副本。</p></div></details><details data-topic="模型管理"><summary><em>14 · 分工</em><strong>换模型时改哪一处</strong><small>模型管理</small></summary><div><p class="item"><b>1</b>想改变推荐结果，去「五助手能力管理」。勾选助手能承担的工作与「参与推荐」，点「保存能力」。这只改变推荐，不会授予权限或开通服务。</p><p class="item"><b>2</b>想换协作角色，先「同步目录」，再到「协作中心 → 方案」更换对应角色的客户端和型号。缺型号时用「注册协作模型」，填写客户端实际支持的准确 ID，回方案选择后保存。</p><p class="item"><b>3</b>想改变快捷派单，调整「快捷派单顺序」的上下箭头，点「保存顺序和模型」。点「检查本地可用性」核实目录，再用「通过桥接派单」预览内容。</p><p class="item"><b>4</b>「模型对照」看用途和本机记录的价格，「最近调用与耗时」看实际桥接记录。新模型上线时先用一个不含资料的小任务试跑，再替换主力。</p><p class="note">「检查本地可用性」不能证明联网、登录或付费请求一定成功。遇限流自动换模型的开关仅适用于快捷桥接派单，同一段文字可能交给多家服务。</p></div></details><details data-topic="额度统计"><summary><em>15 · 分工</em><strong>该等重置还是换助手</strong><small>额度统计</small></summary><div><p class="item"><b>1</b>核对账号、采集时间，再看五小时和每周余量。两个限制都要看。点「刷新额度」查询读数，频繁点击受间隔限制，横线表示缺少有效读数。</p><p class="item"><b>2</b>用「填写余量与保护线」登记剩余百分比、预计重置时间和额度关系。例如只剩 8%，你设置的保护线为 10%，有匹配的新读数时协作步骤会提醒换人。</p><p class="item"><b>3</b>手填数据超过 30 分钟失效。到原客户端核实，再更新或重新核实。倒计时按本机时间计算。不同产品可能共用额度，不能把百分比相加。</p><p class="item"><b>4</b>「桥接用量估算」只统计经工作台发出的相关调用。「手动校准」只调整本地记录。实际可用量、扣费和重置以服务商客户端为准。</p><p class="note">保护线用于提醒，不能当作强制消费上限。长任务先保存交接再切换，避免下一位助手从头探索。</p></div></details><details data-topic="连接诊断"><summary><em>16 · 维护</em><strong>故障排查，按症状逐步检查</strong><small>连接诊断</small></summary><div><p class="item"><b>1</b>软件打不开。先从开始菜单打开原客户端。能打开再回工作台看「基础检测」。启动入口、运行状态、记忆接口、模型真正能回答问题，是四项不同的检查。</p><p class="item"><b>2</b>四个接口不通。点「检测四个连接」，看是哪一项失败。到「迁移与接入」核对对应程序和脚本位置，重启受影响的客户端并新开对话。不要清空整库或重装其他助手。</p><p class="item"><b>3</b>读不到记忆先查范围、回收站和项目名。MCP 单次最多返回四条。若只能搜到手记，检查是否已允许本机索引、勾选了相关来源，再点「同步」。</p><p class="item"><b>4</b>Gemini 测试失败时，检查本次随机码、授权的测试文件夹和 reply.txt。过期或其他项目的回执不能证明本次测试通过。没有本机文件权限时，使用单文件手动交接。</p><p class="item"><b>5</b>「测试报告」可以登记、生成测试任务和导出。手填通过不代表服务可用。未授权读取额度时先用客户端核对，避免把未知当成零。</p><p class="item"><b>6</b>移动目录后找不到记忆工具时，核对「迁移与接入」中的位置。先备份配置，确认旧版归属，再重新接入并重启助手。</p><p class="note">求助时只给页面、操作步骤、错误短句和时间。截图先遮住账号、路径、聊天内容和凭据。</p></div></details><details data-topic="备份恢复"><summary><em>17 · 维护</em><strong>改动前留后路，出错后如何选恢复方式</strong><small>备份恢复</small></summary><div><p class="item"><b>1</b>大批导入、整理或迁移前先点「立即备份」。等列表出现新时间，点「打开文件夹」确认文件存在。自动快照保留 14 个运行日，手动快照单独保留。</p><p class="item"><b>2</b>只改错一段文字，先看条目的「历史版本」。删错一条先去「回收站」。跨项目大量改错才考虑整库恢复。</p><p class="item"><b>3</b>整库恢复前暂停助手写入，另存近期成果并再拍一次当前快照。核对目标时间，选「恢复此版本」。恢复前程序也会先备份当前库。</p><p class="item"><b>4</b>恢复后检查最近记录、项目任务、可见范围与同步来源，再让助手读取一条已知摘要。选错版本时查找恢复前的快照。</p><p class="note">快照用于记忆、历史版本、项目和偏好。项目源文件、外部聊天、登录状态、桥接程序和客户端配置需分别保管。不要把唯一备份只放在原硬盘。</p></div></details><details data-topic="迁移与接入"><summary><em>18 · 维护</em><strong>公开版安装、换机、升级和卸载</strong><small>迁移与接入</small></summary><div><p class="item"><b>1</b>Windows 10 或 11 的 64 位系统需要 .NET Framework 4.8、Microsoft Edge WebView2。安装器仅为当前用户安装，内置 Python 和 Node.js，无需 Docker。第一次全新安装为空库，重装可能读到之前的数据。</p><p class="item"><b>2</b>换电脑时先在原机点「导出个人迁移包」。按显示路径取回自己的 PRIVATE-*.aihub，单独安全传递。它未加密，不要公开或提交到代码仓库。</p><p class="item"><b>3</b>新机先完成安装，备份目标库。用「选择文件 → 导入并恢复」，在浏览器里也可粘贴完整路径。导入会覆盖目标库。核对项目与记忆，修正旧目录，逐个接入新机助手。</p><p class="item"><b>4</b>升级时先备份、托盘完全退出，再运行新安装器。不要同时启动两个安装器。升级后核对数据位置、最近项目和连接。不要向他人分发安装后目录。</p><p class="item"><b>5</b>卸载前先退出相关助手，展开每个已接入客户端点「断开本版连接」，从托盘完全退出。打开 Windows「设置 → 应用 → 已安装的应用」找到 AI Hub Community 卸载。数据仍保留在 %LOCALAPPDATA%\AIHubCommunity\Data。重装会继续使用。</p><p class="item"><b>6</b>「分享给他人 / 离线升级」可以选本地发布清单 JSON，查看版本号、文件名和校验值。同版本的文档更新也要核对哈希。在 PowerShell 输入 Get-FileHash -Algorithm SHA256 -LiteralPath 后加空格和带引号的安装包完整路径，逐位比较。页面不代替文件校验。</p><p class="note">私人迁移包包含记忆、历史版本、项目和偏好。原始会话、项目文件、登录状态及密钥需要另行处理。「重置数据」会清空当前记忆、项目和偏好，关闭自动索引，仍可能留下快照与日志。</p></div></details><details data-topic="系统设置"><summary><em>19 · 维护</em><strong>控制自动同步、导入与隐私</strong><small>系统设置</small></summary><div><p class="item"><b>1</b>「同步和启动」控制工作台登录启动、检查间隔和数据来源。取消来源后点「保存设置」，停止该来源后续导入与历史查找，已有记忆不会自动消失。它与助手主动调用 MCP 属于不同路径。</p><p class="item"><b>2</b>「排除路径或文件名」每行填一个有辨识度的片段。先小范围测试。处理已有敏感条目时单独调整权限或移入回收站，还要检查导出和备份。</p><p class="item"><b>3</b>已允许本机索引后，导入前先做快照。用「打开导入目录」，先放一份脱敏 .md 测试文件，确保已勾选「导入」，保存设置，去「共享记忆 → 同步」按标题确认。ChatGPT 导出的 conversations.json 也在此导入，先筛掉私人会话。</p><p class="item"><b>4</b>「派单与隐私」允许明确派单限流时换模型。材料有保密要求时关闭并保存。本版仅允许本机访问，不提供局域网副屏。</p><p class="note">导入内容默认共享，程序过滤无法保证去掉所有隐私。不要把完整私人聊天包、密码文件或备份丢进导入目录。</p></div></details></div><script>
 function bindBook(topic){
  const root=document.getElementById('book'),ds=[...root.querySelectorAll('details')],q=root.querySelector('input')
  const filter=()=>{
@@ -41,4 +72,225 @@ function bindBook(topic){
  root.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{go(b.dataset.go);window.scrollTo(0,0)})
  if(topic){const group=ds.filter(x=>x.dataset.topic===topic);const d=group[0];if(d){ds.forEach(x=>x.open=group.includes(x));d.scrollIntoView({block:'center'})}}
 }
-bindBook();</script></body></html>
+bindBook();</script></body><script>/* H021 Stage 2D Theme Controller */
+(function(){
+  const KEY='aihub_theme_v1';
+  const PRESETS=[
+    {id:'deep-sea',name:'深海',mode:'dark',accent:'#68e4c3'},
+    {id:'snow-white',name:'雪白',mode:'light',accent:'#006f59'},
+    {id:'starry-purple',name:'星空紫',mode:'dark',accent:'#c084fc'},
+    {id:'ocean-blue',name:'深海蓝',mode:'dark',accent:'#38bdf8'},
+    {id:'forest-green',name:'森林绿',mode:'dark',accent:'#4ade80'},
+    {id:'warm-amber',name:'暖橙灰',mode:'dark',accent:'#fb923c'}
+  ];
+  const DEF={preset:'deep-sea',mode:'dark',accent:'',fontScale:'md',density:'normal'};
+  function loadTheme(){
+    try{
+      const raw=localStorage.getItem(KEY);
+      if(raw){
+        const parsed=JSON.parse(raw);
+        if(parsed && typeof parsed==='object') return Object.assign({},DEF,parsed);
+      }
+    }catch(e){}
+    if(localStorage.getItem('light')==='1') return Object.assign({},DEF,{preset:'snow-white',mode:'light'});
+    return Object.assign({},DEF);
+  }
+  function resolveMode(m){
+    if(m==='system') return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    return m==='light' ? 'light' : 'dark';
+  }
+  function applyTheme(cfg){
+    const c=Object.assign({},DEF,cfg||{});
+    const eff=resolveMode(c.mode);
+    const preset=(eff==='light' && c.preset==='deep-sea') ? 'snow-white' : (eff==='dark' && c.preset==='snow-white' ? 'deep-sea' : c.preset);
+    document.body.dataset.themePreset=preset;
+    document.body.dataset.themeMode=c.mode;
+    document.body.dataset.fontScale=c.fontScale||'md';
+    document.body.dataset.density=c.density||'normal';
+    document.body.classList.toggle('light', eff==='light');
+    if(c.accent && /^#[0-9a-fA-F]{6}$/.test(c.accent)){
+      document.body.style.setProperty('--hi', c.accent);
+    }else{
+      document.body.style.removeProperty('--hi');
+    }
+    try{
+      localStorage.setItem(KEY, JSON.stringify(c));
+      localStorage.setItem('light', eff==='light' ? '1' : '0');
+    }catch(e){}
+    return c;
+  }
+  function resetTheme(){ return applyTheme(DEF); }
+  function renderThemeCard(){
+    const c=loadTheme();
+    const presetsHtml=PRESETS.map(p=>`<button type="button" class="${c.preset===p.id?'active':''}" onclick="AIHubTheme.set({preset:'${p.id}',mode:'${p.mode}'});if(typeof render==='function')render()">${p.name}</button>`).join('');
+    return `<div class="card theme-panel" id="themeSettingsCard"><h3>外观与主题设置</h3>
+      <div class="row"><label>主题预设</label><div class="theme-swatches">${presetsHtml}</div></div>
+      <div class="row">
+        <label>明暗模式 <select onchange="AIHubTheme.set({mode:this.value});if(typeof render==='function')render()">
+          <option value="dark" ${c.mode==='dark'?'selected':''}>深色</option>
+          <option value="light" ${c.mode==='light'?'selected':''}>浅色</option>
+          <option value="system" ${c.mode==='system'?'selected':''}>跟随系统</option>
+        </select></label>
+        <label>自定义强调色 <input type="color" value="${c.accent||'#68e4c3'}" onchange="AIHubTheme.set({accent:this.value})"></label>
+        <label>字体大小 <select onchange="AIHubTheme.set({fontScale:this.value})">
+          <option value="sm" ${c.fontScale==='sm'?'selected':''}>小</option>
+          <option value="md" ${c.fontScale==='md'?'selected':''}>标准</option>
+          <option value="lg" ${c.fontScale==='lg'?'selected':''}>大</option>
+        </select></label>
+        <label>界面密度 <select onchange="AIHubTheme.set({density:this.value})">
+          <option value="compact" ${c.density==='compact'?'selected':''}>紧凑</option>
+          <option value="normal" ${c.density==='normal'?'selected':''}>标准</option>
+          <option value="comfortable" ${c.density==='comfortable'?'selected':''}>舒展</option>
+        </select></label>
+        <button type="button" onclick="AIHubTheme.reset();if(typeof render==='function')render()">恢复默认</button>
+      </div></div>`;
+  }
+  window.AIHubTheme={
+    PRESETS:PRESETS,
+    load:loadTheme,
+    apply:applyTheme,
+    set:function(patch){ return applyTheme(Object.assign(loadTheme(), patch||{})); },
+    reset:resetTheme,
+    renderCard:renderThemeCard
+  };
+  if(document.body) applyTheme(loadTheme());
+  else document.addEventListener('DOMContentLoaded', ()=>applyTheme(loadTheme()));
+  if(window.matchMedia){
+    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', ()=>{
+      const c=loadTheme(); if(c.mode==='system') applyTheme(c);
+    });
+  }
+  window.theme=function(){
+    const c=loadTheme();
+    const nextMode=document.body.classList.contains('light') ? 'dark' : 'light';
+    applyTheme(Object.assign(c,{mode:nextMode,preset:nextMode==='light'?'snow-white':'deep-sea'}));
+  };
+
+  if(typeof window.extend24==='function'){
+    const _origExt24=window.extend24;
+    window.extend24=function(){
+      const r=_origExt24.apply(this,arguments);
+      try{
+        const stage=document.getElementById('stage');
+        const head=document.getElementById('head');
+        if(stage && head && head.textContent.trim()==='系统设置' && !document.getElementById('themeSettingsCard')){
+          const wrap=document.createElement('div');
+          wrap.innerHTML=renderThemeCard();
+          stage.appendChild(wrap.firstElementChild);
+        }
+      }catch(e){}
+      return r;
+    };
+  }
+})();</script><script>/* H021 Stage 3 (F) Project Demand Intake UI */
+(function(){
+  function renderIntakeCard(){
+    return `<div class="card" id="projectIntakeCard">
+      <h3>项目需求规划</h3>
+      <div class="row">
+        <label class="grow">本机项目目录 <input id="intakeRoot" placeholder="与任务看板共用"></label>
+        <label>项目名 <input id="intakeProject" placeholder="须与本机绑定一致"></label>
+      </div>
+      <div class="row">
+        <label class="grow">项目目标 <input id="intakeGoal" placeholder="输入清晰目标（脱敏）"></label>
+        <label>执行模式 <select id="intakeMode">
+          <option value="plan_only" selected>仅规划（默认）</option>
+          <option value="manual">手动</option>
+          <option value="stage_confirm">逐阶段确认</option>
+          <option value="continuous_authorized">授权内连续</option>
+        </select></label>
+      </div>
+      <div class="row">
+        <label class="grow">版本边界 <input id="intakeBoundary" placeholder="例如 dev/3.1 隔离分支，不改现用版"></label>
+        <label class="grow">验收与终止条件 <input id="intakeStop" placeholder="测试全过 / 触限停下 / 重大阻塞暂停"></label>
+      </div>
+      <div class="row">
+        <button id="intakePreviewBtn" data-operation="preview">预览项目与绑定</button>
+        <label><input type="checkbox" id="intakeIdle"> 已核实目标空闲</label>
+        <button id="intakeSubmit" data-operation="submit" disabled>仅提交规划</button>
+      </div>
+      <p class="muted">提交会调用绑定的 Codex，会消耗额度。所有模式只申请计划，不自动执行。停止条件包括用户停止、额度保护与重大阻塞。</p>
+      <div class="row">
+        <label class="grow">需求编号 <input id="intakeDemand" placeholder="DEM-…"></label>
+        <button data-operation="status">查询计划与接单</button>
+        <label class="grow">批次号 <input id="intakeBatch"></label>
+        <button data-operation="progress">查看进度与恢复</button>
+      </div>
+      <details><summary>一次性恢复决策</summary>
+        <p>仅限已验证且等待 Codex 额度的任务。请先查看进度，核对本机绑定与脱敏证据。到期后检查登录、额度、暂停和目标空闲，最多发送一次阶段验收请求。不会重做原任务或唤醒休眠电脑。</p>
+        <div class="row">
+          <label>任务号 <input id="wakeTask" placeholder="T01"></label>
+          <button data-operation="arm">授权一次恢复</button>
+          <button data-operation="disarm">取消定时恢复</button>
+        </div>
+      </details>
+      <details><summary>快捷派单预览</summary><div class="row">
+        <label>方式 <select id="routeMode"><option value="smart">智能</option><option value="order">顺序</option><option value="pinned">指定</option></select></label>
+        <label>任务 <select id="routeComplexity"><option value="simple">简单</option><option value="complex">复杂</option></select></label>
+        <label>指定通道 <select id="routeChannel"><option>opencode</option><option>gemini_web</option><option>codex</option><option>deepseek</option><option>kimi</option><option>glm</option></select></label>
+        <label>指定模型 <input id="routeModel"></label>
+        <button data-operation="route">检查路由与隐私</button>
+      </div><small>使用上方脱敏目标。预览不发消息，执行时仍须在看板确认负责人和权限。</small></details>
+      <pre id="intakePreviewOut" style="white-space:pre-wrap;overflow-wrap:anywhere" aria-live="polite"></pre>
+    </div>`;
+  }
+  function attach(card){
+    const el=id=>card.querySelector('#'+id)
+    const value=id=>el(id).value.trim()
+    const output=el('intakePreviewOut')
+    const submit=el('intakeSubmit')
+    const cfg=typeof cfg24==='object' && cfg24 || {}
+    el('intakeRoot').value=cfg.boardRoot||''
+    el('intakeProject').value=cfg.planner30?.project||''
+    let key='', busy=false
+    function invalidate(){ key='';submit.disabled=true }
+    card.addEventListener('input',e=>{if(e.target.id!=='intakeIdle')invalidate()})
+    card.addEventListener('click',async e=>{
+      const op=e.target.dataset.operation
+      if(!op||busy)return
+      const q=cfg.pool?.Codex||cfg.pool?.['Codex · default']
+      const data={op:'checkpoint',mode:'workbench_'+op,root:value('intakeRoot'),project:value('intakeProject'),
+        execution:value('intakeMode'),goal:value('intakeGoal'),boundary:value('intakeBoundary'),
+        criteria:value('intakeStop'),demand_id:value('intakeDemand'),batch:value('intakeBatch'),
+        routing:value('routeMode'),complexity:value('routeComplexity'),channel:value('routeChannel'),
+        model:value('routeModel'),prompt:value('intakeGoal'),limit:Math.max(10,Number(cfg.limit)||10)}
+      if(op==='arm'||op==='disarm'){
+        data.task_id=value('wakeTask')
+        if(!data.root||!data.project||!data.batch||!data.task_id){output.textContent='请填写目录、项目、批次和任务号';return}
+        const action=op==='arm'?'注册一次 Windows 定时任务，允许发送一次已核对的验收摘要并消耗 Codex 额度':'取消该任务的定时恢复'
+        if(!confirm([action,data.root,data.project,data.batch,data.task_id].join('\\n')))return
+        data.confirmed=true
+      }
+      if(op==='submit'){
+        if(!key||!el('intakeIdle').checked){output.textContent='请先预览并核实目标空闲';return}
+        if(!confirm('确认向已绑定的 Codex 发送脱敏需求，仅请求规划？'))return
+        Object.assign(data,{key,idle:true,confirmed:true,budget:q?{left:q.left,stamp:q.stamp,stale:q.stale}:null})
+      }
+      busy=true;invalidate();output.textContent='正在核对…'
+      try{
+        const result=await api(data)
+        if(op==='preview'){key=result.key;delete result.key;submit.disabled=result.paused}
+        if(result.demand_id)el('intakeDemand').value=result.demand_id
+        output.textContent=JSON.stringify(result,null,2)
+      }catch(err){output.textContent=err.message}
+      finally{busy=false}
+    })
+  }
+  window.AIHubIntake={renderCard:renderIntakeCard,preview:()=>document.getElementById('intakePreviewBtn')?.click()}
+  if(typeof window.extend24==='function'){
+    const _prev=window.extend24;
+    window.extend24=function(){
+      const r=_prev.apply(this,arguments);
+      try{
+        const stage=document.getElementById('stage');
+        const head=document.getElementById('head');
+        if(stage && head && head.textContent.trim()==='项目管理' && !document.getElementById('projectIntakeCard')){
+          const w=document.createElement('div');
+          w.innerHTML=renderIntakeCard();
+          const card=w.firstElementChild;stage.prepend(card);attach(card);
+        }
+      }catch(e){}
+      return r;
+    };
+  }
+})();</script></html>

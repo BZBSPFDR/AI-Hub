@@ -1,0 +1,23 @@
+AI Hub Community 3.1.0 | 安装和修复环境
+
+先核对 SHA256SUMS.txt 和安装器来源。本版安装器未签名。请勿关闭系统防护。
+使用 Windows x64（内部版本 19041 或更高），至少留出 1 GB。旧用户请先备份并退出托盘。
+运行安装器会先检查环境。若安装界面无法打开，请把 Preflight.cmd 放在安装器旁运行。
+它只读取系统架构和 .NET 注册信息。系统损坏时请通过 Windows 更新恢复 .NET Framework 4.8 并重启。
+https://dotnet.microsoft.com/download/dotnet-framework/net48
+
+安装后可从开始菜单打开 AI Hub Community - 修复环境，或在安装目录运行 Repair.exe。
+检查时请完全退出社区版，让本机端口 18777 空闲。可选客户端仅检查 PATH，不影响安装。
+Python、Node、VC x64 和 WebView2 SDK 已包含在安装包内。组件损坏请重新运行原安装器。
+只有 WebView2 Runtime 需要另外检查。若低于 131 或未发现，可选择下面一种方式。
+
+1. 在线补齐会请求确认，再连接微软下载约 2 MB 的引导程序，由它下载运行时。可取消下载。
+2. 离线安装请从下方页面取得 Evergreen Standalone Installer x64（本版核准文件约 282 MB），
+   在目标机器选择“离线包”。只使用微软原件。校验需要本机已信任签名证书。
+3. 助手只运行匹配本版 SHA-256、安装器版本和 Microsoft Corporation 有效签名的文件。
+   微软更新文件后摘要会变。如果校验失败，请在微软官网自行核实并安装最新版，再重新检测。
+   https://developer.microsoft.com/microsoft-edge/webview2/
+
+保持当前用户权限。按微软界面提示完成安装，若提示重启，请重启后复检。
+代理或网络中断时可检查系统网络设置后重试，或选择离线方式。程序不索取代理密码或 API 密钥。
+卸载只处理应用文件和入口，保留用户数据及系统共享运行时。不要把个人迁移包与安装包一起发送。
