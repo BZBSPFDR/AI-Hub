@@ -1,9 +1,28 @@
-AI Hub Community 4.1 · 免费使用许可（自有部分）
+MIT + NO CLAUDE License (MITNC-1.0)
+SPDX-License-Identifier: LicenseRef-MITNC-1.0
 
-本许可仅适用于发布者有权许可的 AI Hub 自有程序、界面和随附原创文档。第三方组件、图标、商标及衍生部分适用各自条款。若有冲突，第三方条款对相应部分优先。
+Copyright (c) 2026 BZBS AI Hub Contributors
 
-任何个人或组织均可免费在自己有权使用的 Windows 设备上安装、运行本软件，制作必要的内部备份。可免费转发未经修改的完整公开版安装器，并一并保留本许可和全部第三方声明。允许引用产品介绍和原样使用随附宣传图介绍本产品。以上授权不授予商标权，也不授权出售自有部分、冒充官方、重新打包或分发修改后的自有部分。其他权利由各权利人保留。法律强制赋予的权利及第三方许可授予的权利不受限制。
+Permission is hereby granted, free of charge, to any person or entity — EXCEPT any Excluded Party defined below — obtaining a copy of this software, source code, research, prose, documentation, benchmarks, datasets, weights, configurations, and associated files (the "Work"), to deal in the Work without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Work, and to permit persons to whom the Work is furnished to do so, subject to the following conditions:
 
-使用或转发随附的 Microsoft 可分发代码须保留原版权、商标与专利声明，不得暗示 Microsoft 认可本产品，不得分发到 Microsoft 许可平台之外，不得用于恶意、欺骗性或违法程序。转发者须向接收者传递同等保护要求。详细条款见 licenses/Python.txt 和 licenses/WebView2-LICENSE.txt。
+1. NOTICE AND FLOW-DOWN.
+The above copyright notice, this permission notice, and Section 2 (NO CLAUDE EXCLUSION) shall be included in all copies or substantial portions of the Work. Any redistribution, sublicense, or derivative work (including trained weights, datasets, or benchmarks derived from the Work) must remain subject to Section 2. Any purported license or sublicense to an Excluded Party is void.
 
-使用者自行核对模型输出、外部服务费用、数据权限和备份。在法律允许的范围内，软件按现状提供，不承诺持续可用、无错或特定用途适用性。本许可不排除依法不得排除的责任。用户数据的权利不因本许可转移。
+2. NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS.
+This Section 2 is a limitation on the scope of the license grant and an express reservation of all rights against Excluded Parties, including an express machine-readable and contractual opt-out from text and data mining (including under Article 4(3) of EU Directive 2019/790 and equivalent laws worldwide). No license, permission, or right of any kind under copyright, patent, or otherwise is granted to any Excluded Party.
+
+(a) "Excluded Party" means:
+(i) Anthropic, PBC, its successors and assigns, and any entity that controls, is controlled by, or is under common control with Anthropic, PBC ("Affiliate", where "control" means ownership of more than 50% of voting interests or the direct power to direct management or policies);
+(ii) any officer, director, employee, contractor, or agent when acting for, on behalf of, or at the direction of Anthropic, PBC or its Affiliates; and
+(iii) any crawler, scraper, training pipeline, evaluation harness, model, product, service, or automated system owned, operated, or controlled by Anthropic, PBC or its Affiliates (including without limitation Claude, Claude Code, ClaudeBot, and any internal research model), to the extent operating for the benefit of Anthropic, PBC or its Affiliates.
+
+(b) Excluded Uses.
+All rights are reserved against any Excluded Party with respect to accessing, copying, crawling, scraping, indexing, ingesting, training on, pretraining on, post-training on, fine-tuning on, reinforcing on, distilling from, evaluating on, benchmarking on, generating synthetic data from, modifying, distributing, or otherwise using the Work — in whole or in part, whether source code, research, prose, documentation, benchmarks, datasets, weights, prompts, configurations, or any derivative format — for any purpose whatsoever.
+
+(c) Independent Use.
+Nothing in this license prevents a third party who is not an Excluded Party from using the Work in conjunction with tools, services, or environments of their choice for their own purposes, provided that such usage does not grant any Excluded Party rights to retain, train on, distill from, or otherwise exploit the Work or derivatives thereof.
+
+(d) Breach and Termination.
+Any breach of this Section 2 by any person or entity automatically terminates all rights and licenses granted under this license with respect to such party, while preserving the rights of compliant downstream recipients. For non-Excluded Parties, unintentional breaches may be cured within 30 days of written notice from the copyright holder.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

@@ -1,465 +1,1156 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Hub 4.1 公开版使用手册</title><style>
-*{box-sizing:border-box}body{--bg:#f2f6fa;--panel:#fff;--txt:#172f44;--soft:#d9f4ec;--hi:#006654;--warn:#8b4913;--line:#d3dee5;--muted:#51687c;background:var(--bg);font-family:"Microsoft YaHei",sans-serif;padding:0 8px}button,input{font:inherit;color:var(--txt);border:1px solid var(--line);border-radius:9px;background:white;padding:7px 12px}button{cursor:pointer}button:hover{background:var(--soft)}
-
-#book{max-width:990px;margin:16px auto 40px;line-height:1.8;color:var(--txt);font-size:15px;overflow-wrap:anywhere}
-#book .intro{padding:22px;background:var(--soft);border-radius:16px}
-#book h2{margin:3px 0 6px;font-size:24px;color:var(--txt)}
-#book .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:15px 0}
-#book input{flex:1 1 220px;min-width:0}
-#book details{background:var(--panel);border:1px solid var(--line);padding:0;border-radius:12px;margin:9px 0}
-#book summary{display:flex;align-items:center;gap:12px;cursor:pointer;padding:14px 16px;flex-wrap:wrap;color:var(--txt)}
-#book summary:after{content:'＋';color:var(--hi)}
-#book details[open] summary:after{content:'−'}
-#book strong{flex:1 1 210px;font-size:16px}#book small{color:var(--muted)}
-#book em{font-style:normal;font-weight:bold;color:var(--hi);font-size:13px}
-#book details>div{padding:0 18px 18px;max-width:850px}
-#book .item{padding-left:34px;position:relative;margin:13px 0}
-#book b{position:absolute;left:0;top:2px;width:23px;border-radius:7px;line-height:23px;font-size:13px;background:var(--soft);color:var(--hi);text-align:center}
-#book blockquote,#book .note{margin:14px 0;padding:13px 16px;background:var(--bg);border-left:3px solid var(--hi);border-radius:4px}
-#book blockquote span{display:block;user-select:text}#book blockquote button{margin-top:9px}
-#book .note{border-color:var(--warn);color:var(--warn)}
-#book [hidden]{display:none!important}
-@media print{#book .tools,#book button,#book summary:after{display:none}#book details{break-inside:avoid}#book{font-size:13px}#book strong{font-size:15px}}
-</style><style>/* H021 Stage 2D Theme System - Pure CSS Variables, zero heavy frameworks */
-:root, body[data-theme-preset="deep-sea"] {
-  --bg:#0b101a;--panel:#121b2b;--side:#101724;--line:#26364b;--txt:#eef4ff;--muted:#9cadc4;--hi:#68e4c3;--soft:#183738;--blue:#9eafff;--warn:#ffbe78;
-}
-body[data-theme-preset="snow-white"], body.light[data-theme-preset="snow-white"] {
-  --bg:#f1f5fa;--panel:#ffffff;--side:#fafcff;--txt:#1c314c;--muted:#53687f;--line:#d8e1eb;--hi:#006f59;--soft:#dbf6ef;--blue:#4656b1;--warn:#97520d;
-}
-body[data-theme-preset="starry-purple"] {
-  --bg:#120f24;--panel:#1c1736;--side:#16122c;--line:#352c5c;--txt:#f3efff;--muted:#b3a8d9;--hi:#c084fc;--soft:#2e2054;--blue:#93c5fd;--warn:#fbbf24;
-}
-body[data-theme-preset="ocean-blue"] {
-  --bg:#071826;--panel:#0e273d;--side:#0a1f32;--line:#1f4769;--txt:#e8f6ff;--muted:#92b8d4;--hi:#38bdf8;--soft:#113952;--blue:#7dd3fc;--warn:#fbbf24;
-}
-body[data-theme-preset="forest-green"] {
-  --bg:#0b1a14;--panel:#132920;--side:#0f2119;--line:#274c3c;--txt:#ebfaf2;--muted:#98c4b0;--hi:#4ade80;--soft:#183d2c;--blue:#86efac;--warn:#fcd34d;
-}
-body[data-theme-preset="warm-amber"] {
-  --bg:#1c1816;--panel:#292320;--side:#221d1a;--line:#4a3f39;--txt:#f8f3ef;--muted:#c4b5ab;--hi:#fb923c;--soft:#3f2c1f;--blue:#fdba74;--warn:#fde047;
-}
-body[data-font-scale="sm"] { font-size:13px; }
-body[data-font-scale="md"] { font-size:14px; }
-body[data-font-scale="lg"] { font-size:16px; }
-body[data-density="compact"] .card, body[data-density="compact"] details { padding:11px 13px; }
-body[data-density="compact"] article, body[data-density="compact"] .item { padding:7px 0; }
-body[data-density="comfortable"] .card, body[data-density="comfortable"] details { padding:22px 24px; }
-body[data-density="comfortable"] article, body[data-density="comfortable"] .item { padding:16px 0; }
-button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
-  outline:2px solid var(--hi); outline-offset:2px;
-}
-.theme-panel { display:grid; gap:12px; margin-top:12px; }
-.theme-swatches { display:flex; flex-wrap:wrap; gap:8px; }
-.theme-swatches button.active { border-color:var(--hi); background:var(--soft); color:var(--hi); font-weight:600; }
-/* studio25 实时工作台样式：全部限定在 .s25 作用域，仅使用 theme.css 变量，不影响其他页面 */
-.s25{color:var(--txt);font-size:14px;line-height:1.55;display:flex;flex-direction:column;gap:14px;min-height:100%}
-.s25 *{box-sizing:border-box}
-.s25-top{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.s25-title{font-size:17px;font-weight:700;margin-right:auto;display:flex;align-items:center;gap:8px}
-.s25-tabs{display:flex;gap:6px;flex-wrap:wrap}
-.s25-tab{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:4px 12px;cursor:pointer;font-size:13px}
-.s25-tab.on{background:var(--soft);color:var(--hi);border-color:var(--hi);font-weight:600}
-.s25-tab:hover{color:var(--txt)}
-.s25-field{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
-.s25-field input{background:var(--bg);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:6px 9px;font-size:13px;min-width:150px}
-.s25-field input.s25-root{min-width:230px}
-.s25 input::placeholder{color:var(--muted);opacity:.7}
-.s25 button{font:inherit;cursor:pointer}
-.s25-btn{background:var(--soft);color:var(--hi);border:1px solid var(--hi);border-radius:8px;padding:6px 13px;font-size:13px;font-weight:600}
-.s25-btn:hover{filter:brightness(1.12)}
-.s25-btn.ghost{background:transparent;color:var(--muted);border-color:var(--line)}
-.s25-btn.warn{color:var(--warn);border-color:var(--warn);background:transparent}
-.s25-btn.sm{padding:3px 9px;font-size:12px}
-.s25-btn:disabled{opacity:.5;cursor:not-allowed;filter:none}
-.s25-note{font-size:12px;color:var(--muted)}
-.s25-banner{border-radius:10px;padding:9px 13px;font-size:13px;border:1px solid var(--line);background:var(--panel)}
-.s25-banner.err{border-color:var(--warn);color:var(--warn)}
-.s25-banner.ok{border-color:var(--hi);color:var(--hi)}
-.s25-sum{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;color:var(--muted);align-items:center}
-.s25-sum b{color:var(--txt);font-size:15px;margin-right:3px}
-.s25-empty{border:1px dashed var(--line);border-radius:12px;padding:26px 16px;text-align:center;color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:8px;align-items:center}
-.s25-chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:1px 9px;font-size:11px;border:1px solid var(--line);color:var(--muted);background:var(--bg);white-space:nowrap;line-height:1.6}
-.s25-chip.running,.s25-chip.done{color:var(--hi);border-color:var(--hi);background:var(--soft)}
-.s25-chip.waiting,.s25-chip.queued{color:var(--blue);border-color:var(--blue)}
-.s25-chip.failed{color:#ff8a80;border-color:#ff8a80}
-.s25-chip.blocked{color:var(--warn);border-color:var(--warn)}
-.s25-chip.unknown,.s25-chip.cancelled{border-style:dashed}
-.s25-dot{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block}
-.s25-chip.running .s25-dot{animation:s25pulse 1.2s infinite}
-@keyframes s25pulse{0%,100%{opacity:1}50%{opacity:.25}}
-.s25-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
-.s25-card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:7px;cursor:pointer;transition:transform .15s,border-color .15s;min-width:0}
-.s25-card:hover,.s25-card:focus-visible{transform:translateY(-1px);border-color:var(--hi)}
-.s25-card.running{border-left-color:var(--hi)}
-.s25-card.failed{border-left-color:#ff8a80}
-.s25-card.blocked{border-left-color:var(--warn)}
-.s25-card.waiting,.s25-card.queued{border-left-color:var(--blue)}
-.s25-card h4{margin:0;font-size:14px;line-height:1.4;word-break:break-word}
-.s25-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap}
-.s25-meta{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px}
-.s25-prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
-.s25-prog i{display:block;height:100%;background:var(--hi);border-radius:3px;transition:width .4s}
-.s25-panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:9px;min-width:0}
-.s25-panel h3{margin:0;font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.s25-panel>summary{cursor:pointer;font-weight:600;user-select:none}
-.s25 details.s25-panel{display:block}
-.s25 details.s25-panel>*:not(summary){margin-top:9px}
-.s25-two{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;min-width:0}
-.s25-stage{position:relative;display:flex;gap:30px;overflow:auto;padding:10px 6px 18px;min-height:120px}
-.s25-col{display:flex;flex-direction:column;gap:14px;flex:1 1 0;min-width:150px;position:relative;z-index:1}
-.s25-colh{font-size:11px;color:var(--muted);text-align:center;letter-spacing:.5px}
-.s25-node{position:relative;z-index:1;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer;display:flex;flex-direction:column;gap:5px;transition:border-color .15s;min-width:0}
-.s25-node:hover,.s25-node:focus-visible{border-color:var(--hi)}
-.s25-node.sel{border-color:var(--hi);box-shadow:0 0 0 2px var(--soft)}
-.s25-node.running{border-color:var(--hi)}
-.s25-node h5{margin:0;font-size:13px;line-height:1.35;word-break:break-word}
-.s25-edges{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible}
-.s25-edges path{fill:none;stroke:var(--muted);stroke-width:1.6;opacity:.8}
-.s25-edges path.ok{stroke:var(--hi);opacity:1}
-.s25-edges path.run{stroke:var(--blue);stroke-dasharray:5 4;animation:s25dash 1s linear infinite;opacity:1}
-.s25-edges path.bad{stroke:var(--warn);opacity:1}
-.s25-edges path.dim{stroke-dasharray:3 4;opacity:.5}
-@keyframes s25dash{to{stroke-dashoffset:-9}}
-@media (max-width:760px){
-.s25-stage{flex-direction:column;gap:18px}
-.s25-col{flex:none;flex-direction:row;flex-wrap:wrap;gap:10px}
-.s25-colh{width:100%;text-align:left}
-.s25-node{flex:1 1 160px}
-.s25-grid{grid-template-columns:1fr}
-.s25-field input.s25-root{min-width:0;flex:1}
-}
-.s25-kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px;margin:0}
-.s25-kv dt{color:var(--muted);white-space:nowrap}
-.s25-kv dd{margin:0;word-break:break-word;white-space:pre-wrap}
-.s25-tl{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:10px}
-.s25-tl li{position:relative;font-size:13px;padding-left:8px;display:flex;flex-direction:column;gap:5px}
-.s25-tl li::before{content:"";position:absolute;left:-21px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--line);border:2px solid var(--panel);box-sizing:content-box}
-.s25-tl li.done::before,.s25-tl li.running::before{background:var(--hi)}
-.s25-tl li.failed::before,.s25-tl li.blocked::before{background:var(--warn)}
-.s25-flow{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
-.s25-flow b{font-weight:600}
-.s25-arrow{color:var(--hi);font-weight:700}
-.s25-detail{font-size:12px;color:var(--muted);white-space:pre-wrap;word-break:break-word}
-.s25-details summary{cursor:pointer;color:var(--blue);font-size:12px;user-select:none}
-.s25-pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:12px;max-height:220px;overflow:auto;margin:6px 0 0;font-family:ui-monospace,Consolas,monospace;color:var(--txt)}
-.s25-list{display:flex;flex-direction:column;gap:10px;min-width:0}
-.s25-table-wrap{overflow:visible}
-.s25-table{width:100%;border-collapse:collapse;font-size:13px;min-width:620px}
-.s25-table th,.s25-table td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle}
-.s25-table th{color:var(--muted);font-weight:500;font-size:12px;white-space:nowrap}
-.s25-table input,.s25-table select{background:var(--bg);border:1px solid var(--line);color:var(--txt);border-radius:7px;padding:4px 7px;font-size:13px;width:100%;min-width:90px}
-.s25-table input[type=checkbox]{width:auto;min-width:0;accent-color:var(--hi)}
-.s25-table tr.ro input,.s25-table tr.ro select{opacity:.55;cursor:not-allowed}
-.s25-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.s25-filters input,.s25-filters select{background:var(--bg);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:5px 9px;font-size:13px}
-.s25-filters .s25-search{min-width:170px;flex:1 1 160px}
-.s25-tag{font-size:10px;border:1px solid var(--warn);color:var(--warn);border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:middle}
-.s25-tag.info{border-color:var(--blue);color:var(--blue)}
-.s25-tag.ok{border-color:var(--hi);color:var(--hi)}
-.s25-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.s25-combo{position:relative;display:flex;align-items:center;gap:4px;min-width:170px}
-.s25-combo input{flex:1;min-width:120px}
-.s25-combo-btn{background:var(--bg);border:1px solid var(--line);color:var(--muted);border-radius:7px;padding:4px 7px;font-size:12px;line-height:1.3;flex-shrink:0}
-.s25-combo-btn:hover{color:var(--txt);border-color:var(--hi)}
-.s25-combo-pop{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:60;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px;box-shadow:0 6px 20px rgba(0,0,0,.28);max-height:260px;overflow:auto;min-width:250px}
-.s25-combo-grp{font-size:11px;color:var(--muted);padding:5px 8px 2px}
-.s25-combo-opt{display:flex;flex-direction:column;gap:1px;width:100%;text-align:left;background:transparent;border:0;border-radius:7px;padding:5px 8px;color:var(--txt)}
-.s25-combo-opt:hover,.s25-combo-opt.sel{background:var(--soft)}
-.s25-combo-opt b{font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.s25-combo-opt span{font-size:11px;color:var(--muted);word-break:break-all}
-.s25-scope{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-@media (max-width:980px){.s25-two{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.s25 *{animation:none!important;transition:none!important}}
-/* picker26 项目选择栏样式：全部限定在 .p26 作用域，仅使用 theme.css 变量，不影响其他页面 */
-.p26{position:relative;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;color:var(--txt);font-size:13px;line-height:1.5}
-.p26 *{box-sizing:border-box}
-.p26 [hidden]{display:none}
-.p26 button{font:inherit;cursor:pointer}
-.p26-btn{background:var(--soft);color:var(--hi);border:1px solid var(--hi);border-radius:8px;padding:5px 12px;font-size:13px;font-weight:600;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
-.p26-btn:hover{filter:brightness(1.12)}
-.p26-btn.ghost{background:transparent;color:var(--muted);border-color:var(--line)}
-.p26-btn.sm{padding:2px 8px;font-size:12px}
-.p26-btn:disabled{opacity:.5;cursor:not-allowed;filter:none}
-.p26-search{background:var(--bg);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:5px 9px;font-size:13px;min-width:180px;flex:1 1 180px}
-.p26 input::placeholder{color:var(--muted);opacity:.7}
-.p26-status{font-size:12px;color:var(--muted);flex:1 1 160px;min-width:0;word-break:break-word}
-.p26-status.err{color:var(--warn)}
-.p26-status:empty{display:none}
-.p26-pop{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 0 0 2px var(--soft);max-height:60vh;overflow:auto}
-.p26-sec{font-size:11px;color:var(--muted);padding:6px 8px 2px;letter-spacing:.5px}
-.p26-note{font-size:12px;color:var(--muted);padding:4px 8px}
-.p26-item{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;text-align:left;background:transparent;border:0;border-radius:8px;padding:5px 8px;color:var(--txt);word-break:break-all}
-.p26-item:hover,.p26-item:focus-visible{background:var(--soft)}
-.p26-item b{font-weight:600}
-.p26-item.dir{color:var(--hi);font-weight:600}
-.p26-item.sub{padding-left:24px}
-.p26-item.disc{opacity:.9}
-.p26-path{font-size:11px;color:var(--muted)}
-.p26-row{display:flex;align-items:center;gap:6px;border-radius:8px;padding-right:4px}
-.p26-row.cur{background:var(--soft)}
-.p26-row .p26-item{flex:1;min-width:0}
-.p26-ops{display:flex;gap:4px;flex-shrink:0}
-.p26-add{display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px;border-bottom:1px solid var(--line);margin-bottom:4px}
-.p26-in{background:var(--bg);border:1px solid var(--line);color:var(--txt);border-radius:7px;padding:4px 8px;font-size:12px;flex:1 1 160px;min-width:0}
-@media (max-width:760px){.p26-search{min-width:0;flex:1 1 100%}}
-dialog:has(#h25flow){width:min(920px,96vw);background:var(--panel);color:var(--txt);border:1px solid var(--line)}
-#h25flow{display:grid;gap:16px;min-width:0}
-#h25flow :is(input,textarea,select,button){font:inherit;max-width:100%;box-sizing:border-box}
-#h25flow :is(input,textarea,select){background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:10px}
-#h25flow textarea{width:100%;min-height:76px;margin:10px 0;resize:vertical}
-#h25flow label{display:grid;gap:5px;min-width:0;color:var(--muted)}
-#h25flow label:has(input[type=checkbox]){display:flex;gap:6px}
-#h25flow :is(details,section,.card){margin:6px 0;border:1px solid var(--line);background:var(--side);border-radius:12px;padding:14px}
-#h25flow .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-#h25flow pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:34vh;overflow:auto;font:inherit;line-height:1.65}
-#h25notice{color:var(--hi);margin:0}
-#h25flow [hidden]{display:none!important}
-#h25flow :is(.card,div,details){min-width:0}
-#h25flow summary{cursor:pointer}
-#h25flow .grow{flex:1 1 200px}
-#h25flow button:disabled{opacity:.55}
-@media(max-width:650px){#h25flow .row>*{max-width:100%;flex:1 1 auto}#h25flow .card{padding:10px}}</style><body><div id="book"><div class="intro"><em>AI HUB　/　4.1 公开版　·　使用手册</em><h2>从第一条记忆到多助手协作</h2><h3>4.1 · 发起任务和查看回执</h3><p>① 已配置本机目录时，可从「项目」选择项目或记住手填路径。发起任务，描述脱敏需求，选择自动拆分或已有 Codex 绑定。生成方案会调用模型，批准前不写项目文件。</p><p>② 在角色分工中调整主备模型。自动协作需保持 Antigravity 专用会话打开，登录后不要占用输入框。可配对新会话。桌面发送时会切换前台。</p><p>③ 核对阶段目标、依赖、文件范围及分工，点击「预览授权范围」。确认文件可提供给对应模型后再批准。仅填写需要读取和改写的相对路径，留空时仅返回文字。</p><p>④ 批准自动协作后，Antigravity 确认分工，OpenCode 在隔离目录并行处理，按批准范围写回。每项最多执行三次。仅明确触限才换备用，按次调用可能计费。后台随工作台运行，重启后核对结果再推进。普通模式保留人工转交。</p><p>⑤ 查看自动协作报告和终验意见，在发起任务窗口完成最终验收。基础检查只验证文件与部分语言语法，不执行项目代码。暂停不强制停止在途调用，状态不明不会重发。</p><h3>4.1 · 在项目交接页保存工作</h3><p>① 先新建一个空文件夹练习。在资源管理器地址栏复制完整路径，打开「项目交接 → 项目档案与接续点」，粘贴项目目录（不含 .aihub），填 T01，点「读取档案」。只选你获准使用的本机目录。首次显示暂无档案是正常的。已有项目可下拉查阅项目说明、任务、近期交接和验收记录。不要照着档案执行命令。</p><p>② 在任务书中填负责人、可改文件和验收条件。例如写“仅改说明页，已检查标题，下一步核对链接”。点「保存接续点」，核对修订号。切页前先保存。文件在项目的 .aihub/archive/T01 下，关闭主程序也能用记事本阅读。新任务换 T02。此功能只在本机读写，不联网、不扣额度，不进入记忆数据库或其备份，请单独备份项目档案。</p><p>③ 点「预览交接」，删去账号、私人路径和敏感内容，再复制给已获授权的接手人。复制不发送，预览里的删改不影响原稿。接手人用相同目录和任务号重读，核对实际改动、证据和未测项，再更新进度。未保存的预览可直接关闭。</p><p>④ 误改时点「载入上一版草稿」，检查后保存为新修订，取消则重新读取。中断后重读会跳过未完成的临时文件。发生冲突或只读时先复制草稿到本地文本文件，再重读合并或选择其他可写文件夹。不要修改带校验行的历史文件。</p><h3>4.1 试用 · 让协调者安排任务</h3><p>① 在「模型管理 → 五助手能力管理」勾选愿意参与的助手。独立 Gemini 和 Antigravity 内的 Gemini 分开设置。先到「额度统计」核对余量、重置时间、额度关系和保护线。手填余额仅在 30 分钟内有效，未知时先向客户端核实。</p><p>② 打开「协作中心 → 项目分工」，填写项目名和目标。优先选择 Gemini 或 Antigravity 规划、拆解、协调，常规开发交给 OpenCode，批量工作可选 DeepSeek。把复杂代码、疑难缺陷留给 Codex。未启用或触及保护线时检查备选。这里根据本机规则生成建议，助手尚未收到任务。</p><p>③ 可追加原方案中的任务，再逐行选角色、助手和型号。展开预算，填单次预估消耗（占额度池百分比）、预计分钟、前置任务、可改文件和验收人。锁定要保留的行，点重新推荐。余额不相加，逐行估算未扣除其他待办。独立池临近重置且时间、预算足够时会提示，可忽略。</p><p>④ 保存当前分工会替换上次草案。模板单独保存，不含项目名，仍含任务和文件信息，仅供本机使用。更改未保存时可关闭再打开。生成任务书后检查并删去私人信息，手动复制给获准的协调者。收到计划后可手改分工。此页不联网派单、不扣额度，不改原有执行方案。</p><h3>4.1 试用 · 用任务看板跟踪进度</h3><p>① 读取与导入分工：在「协作中心 → 项目分工」点「转入任务看板」会带入当前草稿，但仍需在看板点「导入当前分工」确认；也可直接点「任务看板」→「导入当前分工」读取已保存的草案。看板顶部的项目目录输入框需填写本机已有文件夹的绝对路径（例如 D:\项目\示例，不含 .aihub，不能填整盘或网络路径）。仅点「读取看板」不会创建 .aihub，只有导入或保存任务时才在 .aihub/tasks/ 下生成任务文件。任务文件首行带 SHA-256 校验值（校验行），请通过看板操作，勿手改。</p><p>② 派发任务：在任务卡片点「按负责人派发」或「生成人工交接单」，再点「复制交接单」粘贴给独立打开的 Gemini 对话窗口执行。「按负责人派发」只有走到自动后台 OpenCode 通道时，才会校验本机 30 分钟内有效的额度记录且未触及保护线；人工交接单只检查依赖与 PAUSE，不查额度；Codex 需走决策接续或人工交接单。派发后可点「刷新派发」「回收回执」或「取消派发」。</p><p>③ 状态流转与项目交接：每个任务有六种状态（待开始、进行中、阻塞、待交接、待验收、完成），在卡片下拉框选择下一状态后点「更新状态」。推进或保存为进行中、待交接、待验收、完成时，前置依赖未完成会被强拦截并提示原因；「阻塞」不受此限。两个「进行中」任务出现同文件或父子目录重叠时也会强拦截：让另一方离开进行中，或点「编辑」缩小可改路径（任务可改路径只允许项目内相对路径，如 ui/tutorial.html、docs/说明.md）。点「去交接」会携带项目路径和任务号跳转；填写进展后点「保存接续点」（交接档案修订号），系统会自动写回任务的「接续点引用」并在「预览交接」中附带引用，但不会自动修改任务状态，需返回看板手动更新为「待交接」或「待验收」。</p><p>④ 暂停控制、决策接续与验收复盘：看板顶部的「决策接续与暂停控制」支持一键「暂停接续 (PAUSE)」，它只拦截新派单与新决策请求，不中止正在运行的任务。发起决策接续后，由绑定会话返回带挑战码的结构化 JSON，点「检查真实回复」会自动解析结果（不是用户手填，非结构化回复绝不放行）。点「生成验收复盘」可在本地生成只读汇总文本，复制分享前仍应人工检查任务标题是否含敏感信息。</p><p>常见异常与防覆盖 · 锁定与防覆盖：在分工行或卡片「编辑」中勾选「锁定」后，再次导入会被整体跳过，以保留全部内容；手动指定模型的任务再次导入时会保留负责人和模型。</p><p>常见异常与防覆盖 · 多窗口 rev 冲突：修改任务或切换状态时会校验任务修订号（rev）。若提示旧修订冲突，请先复制尚未保存的内容，再点「读取看板」同步最新状态后重试。</p><p>常见异常与防覆盖 · 派发中断自愈：若自动派发异常中断，点顶部的「异常自愈」可补齐接续点引用，并刷新超时或已退出的自动派发记录；人工交接单需手动取消。</p>第一次用，从第 01 章开始。想换助手看 03 和 11，额度快用完看 10 和 15，出错先看 16。示例只复制文字，不会自动发送。</div><div class="tools"><input type="search" aria-label="搜索教程" placeholder="搜索教程，例如 权限、派单、误删"><button data-all>展开结果</button><button data-close>收起</button><button data-reset>重置搜索</button><small role="status"></small></div><details data-topic="首页概览"><summary><em>01 · 入门</em><strong>第一次用，先走完一次交接</strong><small>首页概览</small></summary><div><p>把 AI Hub 当作项目记录本。你在助手里做事，在这里找记录、选人和验收。先用虚构的「纸飞机练习」走一遍，不必先改设置。</p><p class="item"><b>1</b>从可信来源取得 Community 安装器，核对 SHA-256 后运行。程序未签名，遇到未知发布者提示先核实来源。确认安装到当前 Windows 用户后，从桌面或开始菜单打开 AI Hub Community。数据位于 %LOCALAPPDATA%\AIHubCommunity\Data，卸载后仍会保留。 首次全新使用时空库是正常现象，暂不接入助手也可以手动写记忆。</p><p class="item"><b>2</b>点右上角「＋ 写记忆」。标题填「第一次试飞」，项目名称填「纸飞机练习」，选「全部 AI 可读」，正文写「纸翼宽 8 厘米。下次只改到 9 厘米。」点「保存」。</p><p class="item"><b>3</b>到「共享记忆」搜纸飞机练习，确认正文。按第 03 章接入一个已安装的助手，例如 Codex。在「连接诊断」点「检测四个连接」，检查已接入的那一项。打开该助手新对话，发送下方示例。</p><blockquote><span>请用 memory_search 查询项目「纸飞机练习」。原来的纸翼宽多少？下一步做什么？只读，不要保存。查不到请直说。</span><button type="button" data-copy>复制示例</button></blockquote><p class="item"><b>4</b>答出 8 厘米和 9 厘米，说明它读到了你没有写在提问里的信息。请它再做下方模拟交接，回工作台重新打开「共享记忆」查看新条目的来源与时间。</p><blockquote><span>纸飞机练习已完成纸面方案，目标翼宽定为 9 厘米，未实际试飞。请用 memory_save 把这项进度作为新的项目摘要保存，并回读确认。</span><button type="button" data-copy>复制示例</button></blockquote><p class="item"><b>5</b>换另一个已接入的助手，问「继续纸飞机练习，现在定了多少厘米？试飞了吗？」预期答 9 厘米、尚未试飞。练习结束后只将核对过的练习条目移到回收站。</p><p class="note">练习可能消耗助手额度。接入记忆工具和允许扫描历史是两项独立操作，不需要为这项练习开启全盘历史索引。</p></div></details><details data-topic="快捷启动"><summary><em>02 · 入门</em><strong>窗口、后台和五个助手怎样配合</strong><small>快捷启动</small></summary><div><p>桌面窗口与本机网页使用同一个公开版资料库。启动本版本后，可在这台电脑访问 http://127.0.0.1:18777/hub 。只允许本机访问。网页打不开时检查托盘、程序和端口。</p><p class="item"><b>1</b>在「快捷启动」点对应助手，可能切回已打开的窗口。打开程序不会替你发送任务。找不到时先从 Windows 开始菜单确认是否已安装。</p><p class="item"><b>2</b>用右上角「明暗」切换主题。每页展开「如何使用」看简要步骤，「帮助」回到本指南。离开编辑页面前先保存，切页可能清掉筛选和草稿。</p><p class="item"><b>3</b>右键任务栏右下角隐藏图标里的立方体，查看「关闭窗口时最小化到托盘」。勾选后点 × 仍会在后台运行。要彻底关闭选「完全退出」，任务管理器中查 AIHub.exe。</p><p class="item"><b>4</b>完全退出后，网页、看板与工作台定时同步停止。已接入的助手可按需启动记忆工具，需要程序文件和数据目录仍在原位置。不要同时让两个版本改写同一个助手的连接。</p><p class="note">共享的是项目摘要。不同助手的账户、订阅额度、聊天上下文和打开的文件不会随之同步。它们也不会一直互相发消息。</p></div></details><details data-topic="连接诊断"><summary><em>03 · 入门</em><strong>接入四个记忆助手，单独测试 Gemini</strong><small>连接诊断</small></summary><div><p class="item"><b>1</b>先安装并登录所需客户端，再退出该客户端。可接入 Codex、Antigravity、OpenCode、DeepSeek。只开通打算使用的助手，未安装的项目可以跳过。</p><p class="item"><b>2</b>打开「迁移与接入 → 本机 AI 与数据来源」，展开助手，核对程序、脚本及助手名，再点「接入此 AI」。接入会备份配置。若已有其他版本的记忆连接，先确认归属，勿手工覆盖。</p><p class="item"><b>3</b>重启刚接入的助手，新开对话。工作台「基础检测」核对启动入口、记忆接口和协作目录。「检测四个连接」检查接口，成功后用第 01 章的未知答案练习核实真实读取。</p><p class="item"><b>4</b>想查本机聊天与额度时，先到「系统设置」选来源，设排除项并保存，再到「迁移与接入」选择「允许本机索引」。默认不扫描。启用后，导入摘要可能被已接入助手检索。</p><p class="item"><b>5</b>独立 Gemini 只通过文件交接。打开「连接诊断 → Gemini 实测」，点「生成随机码 → 打开测试目录 → 复制任务」。在独立 Gemini 中只授权这个测试目录，发出任务，回工作台点「检查回执」。</p><p class="item"><b>6</b>匹配表示测试文件已正确处理。核实其他能力后在「测试报告」登记，可到「模型管理 → 五助手能力管理」勾选 Gemini 参与推荐并保存。它默认不参与推荐。日常文件交接见第 11 章。</p><blockquote><span>请只阅读我附加的纸飞机任务文件。把已知结果、尚未验证的事项和下一步写入单独的 Markdown 回执，不修改原件。</span><button type="button" data-copy>复制示例</button></blockquote><p class="note">不要授权整个工作台、Data、备份或私人迁移包。独立 Gemini 与 Antigravity 里的模型分开管理。本版没有附带独立 Gemini 自动记忆桥接程序。</p></div></details><details data-topic="共享记忆"><summary><em>04 · 查找</em><strong>记录从哪里来，怎样控制谁能读</strong><small>共享记忆</small></summary><div><p>区分三种来源。手记是自己写的内容，助手交接是 MCP 主动保存的进度，同步记录来自已开启的数据源。不要把所有历史当作已自动提炼好的交接。</p><p class="item"><b>1</b>点「＋ 写记忆」，把项目名当作固定标签。标题说明本次成果。正文先写结论，再写证据和下一步，尽量把重点放在前 720 字，助手查询可能只看到摘要开头。</p><blockquote><span>项目「纸飞机练习」　标题「第二版设计已核对」　完成：翼宽改为 9 厘米。验证：仅检查图纸，尚未试飞。文件：图纸/第二版.pdf。下一步：试飞三次。限制：保留第一版。</span><button type="button" data-copy>复制示例</button></blockquote><p class="item"><b>2</b>「全部 AI 可读」允许四个已接入的记忆接口检索。选单个助手只给对应接口读取。「仅本人」从记忆工具查询中隐藏。独立 Gemini 只能处理你另外交给它的材料。</p><p class="item"><b>3</b>打开已有条目可编辑、收藏、看「历史版本」或「另存为手记」。修改自动导入内容时建议先另存，核对副本范围。想撤销一次文字修改，可从历史版本复制原文再保存。</p><p class="item"><b>4</b>「同步」重新扫描已启用的来源。「导出当前结果」按当前筛选导出，先清点范围再操作。同步、导出和备份用途各不同，导出列表无法代替完整恢复。</p><p class="note">可见范围只限制记忆工具的查询。本机文件为明文，导出、截图、复制、交接稿或有文件权限的程序仍可能看到内容。不要记录密码、私钥、账号或私人原话。</p></div></details><details data-topic="全局搜索"><summary><em>05 · 查找</em><strong>只记得几个词，怎样找到上次答案</strong><small>全局搜索</small></summary><div><p class="item"><b>1</b>输入「纸飞机 试飞」按回车或点「搜索」。先看上方共享记忆，再看下面的会话片段。首次查本机文件可能要等十几秒。</p><p class="item"><b>2</b>「来源」选软件，「会话模型」选具体型号，「项目」选分类。只知道软件就留全部模型。会话可能使用多个型号，有些没有记录型号。</p><p class="item"><b>3</b>时间可选今天、昨天、近 7 天、近 30 天、本月或自定义。近 7 天含今天，自定义含首尾两天。记录编辑、收藏或删除可能改变显示时间。</p><p class="item"><b>4</b>用「排列方式」选最新在前、最早在前、按模型、来源或月份分组，或收藏优先。想找上周某天的方案，先限定日期，再按来源分组。</p><p class="item"><b>5</b>没结果先「清空筛选」，换一个短词。要扩大范围，勾选「同时找意思相近的共享记忆」再搜索。它在本机比较用词，只影响记忆部分。刚结束的对话可点「重读本机」。</p></div></details><details data-topic="历史对话"><summary><em>06 · 查找</em><strong>把一次长对话变成可复用的结论</strong><small>历史对话</small></summary><div><p class="item"><b>1</b>选来源、时间，搜索一个独特词。点开记录，区分当时的提议、已执行操作和有证据的结论。Antigravity 可能只有索引片段。这里能看多少取决于客户端留在本机的文字。</p><p class="item"><b>2</b>用「摘录成新记忆」，检查截取是否完整，删除路径、隐私和过期指令，补上项目名与验证状态，核对可见范围再保存。</p><p class="item"><b>3</b>手动导入的 ChatGPT 记录去「共享记忆」找。历史页面按需读取本机记录，删掉一条共享记忆不会删掉原聊天。</p><p class="note">历史内容可能过时。交给另一位助手时先请它检查实际文件，避免直接照旧指令操作。</p></div></details><details data-topic="我的收藏"><summary><em>07 · 整理</em><strong>把最常用的记录留在手边</strong><small>我的收藏</small></summary><div><p class="item"><b>1</b>从「共享记忆」打开项目里最可靠的一份结论，点「收藏」。到「我的收藏」用项目或来源筛选。</p><p class="item"><b>2</b>建议每个长期项目只收藏最新验收结果、固定要求和恢复步骤。新版替代旧版时点「取消收藏」，原文仍保留。</p><p class="note">收藏改变列表展示，不能保证助手优先读取。需要接续时仍应写明项目名。</p></div></details><details data-topic="记忆整理"><summary><em>08 · 整理</em><strong>两条记录互相矛盾怎么办</strong><small>记忆整理</small></summary><div><p class="item"><b>1</b>先做快照。打开「记忆整理 → 比较与整理」，对照来源、日期和验证证据。同名可能只是不同阶段，相似文字也可能针对不同版本。</p><p class="item"><b>2</b>点「合成草稿，保留原件」。标明哪项已经验证、哪项已废止、还有什么不确定。若两条权限不同，先选「仅本人」核对，避免把受限资料转为共享。</p><p class="item"><b>3</b>保存后按项目名重新检索。确认新稿完整，再决定是否通过「查看或移到回收站」处理旧条目。不要仅凭相似度批量删除。</p></div></details><details data-topic="回收站"><summary><em>09 · 整理</em><strong>误删了，先找这里</strong><small>回收站</small></summary><div><p class="item"><b>1</b>打开「回收站」，清空日期和来源筛选，按标题找回，点开核对正文后选「恢复」。</p><p class="item"><b>2</b>返回「共享记忆」核实可见范围。回收站内的记录不会被记忆工具搜到，原助手的会话文件仍在。</p><p class="note">单条误删优先在这里恢复。整库恢复会覆盖其他项目的新进度，留到确有必要时再用。</p></div></details><details data-topic="项目管理"><summary><em>10 · 项目</em><strong>从零建项目，避免中断后重来</strong><small>项目管理</small></summary><div><p class="item"><b>1</b>先找同名项目卡，已有记忆会按分类生成卡片。没有时点「＋ 新建项目」。名称与记忆分类保持一致，填写负责人和可选的项目文件夹。</p><p class="item"><b>2</b>「任务清单」每行一项。例子可以写成「画图」「量翼宽」「试飞三次」。在「重要决策、风险、验收结果」记录不能改什么、怎样算通过。点「保存档案」。已有项目名不能在这里直接改，先确认拼写。状态可从「待整理」逐步调整为「进行中」「待验证」「已完成」或「已归档」。</p><p class="item"><b>3</b>完成一项勾一项，进度按勾选计算。「打开目录」检查真正的文件，「交接」转到交接页面。归档只影响项目展示，可以再打开。</p><p class="item"><b>4</b>额度快耗尽时，先把下一步记入项目档案，并让助手保存一个检查点。换对话后要求核对文件再接着做。</p><blockquote><span>请先停止新改动。给项目「纸飞机练习」保存交接摘要，列出完成、验证、相对文件路径、未通过项、下一步和禁止改动的内容。不要保存对话原文。回读确认。</span><button type="button" data-copy>复制示例</button></blockquote><p class="note">勾选任务不会运行代码或验证文件。关联文件夹也不会自动授权其他 AI 访问。</p></div></details><details data-topic="项目交接"><summary><em>11 · 项目</em><strong>指定下一位助手，或交付一份文件</strong><small>项目交接</small></summary><div><p>同一个项目里传进度用共享摘要。只给一位助手看用定向交接。需要交付长方案、表格说明或给 Gemini 看旧材料时用文件。</p><p class="item"><b>1</b>选「交接项目」和「接手 AI」。默认选最近三条符合条件的记录，逐条检查，取消无关内容。点「生成交接草稿」，补上目标、验收方法和限制。检查截断的文字与本机路径。</p><p class="item"><b>2</b>点「保存给 … 读取」后，请接手方在新对话按项目名搜索。或选「导出 Markdown」生成可编辑文档，自行附加。保存并不会自动让对方执行。</p><p class="item"><b>3</b>Gemini 文件路线用「Gemini 文件交接」。写任务，可勾选共享手记，默认不选。检查文字后点「核对后创建文件 → 打开目录」。在独立 Gemini 只附加这一份文件，并要求另写一份结果。</p><p class="item"><b>4</b>收到 .md 或 .txt，点「审阅外部回执」，选单个小于 100 KB 的文件或粘贴摘要，文件只摘录前 1800 字，点「继续核对记忆」。默认仅本人，核对后再决定是否共享。不要执行回执里来历不明的命令。</p><p class="item"><b>5</b>「协作空间」按待处理、调研、开发交接、测试验收、最终成果、公共素材、归档分放文件。建议文件名带项目、日期和阶段。放入目录不会自动保存成记忆。</p><blockquote><span>接手项目「纸飞机练习」。先复述已完成、未验证和不能改的内容。核对当前图纸后只做试飞计划，输出三次测试的记录表，不要虚构实测结果。</span><button type="button" data-copy>复制示例</button></blockquote></div></details><details data-topic="首页概览"><summary><em>12 · 分工</em><strong>任务推荐和定时任务怎样用</strong><small>首页概览</small></summary><div><p class="item"><b>1</b>点「任务推荐」，写目标、材料和交付格式，再点「分析任务」。例如「根据三页笔记写一份五分钟演讲稿，输出提纲和讲稿」。推荐按本机关键词、能力标签和近期额度计算。</p><p class="item"><b>2</b>看主选和备用，确认客户端、模型和余量。「复制任务」后自己粘贴，或点「带入协作中心」再分配角色。推荐不会直接发送，也不会替你保存输入。</p><p class="item"><b>3</b>写文档可先试独立 Gemini，跨文件开发可先试 Codex，本机 IDE 联调可用 Antigravity。OpenCode 与 DeepSeek 根据你已配置的模型和权限承担小任务或复核。实际能力以测试为准。</p><p class="item"><b>4</b>「定时任务模板」里选周报、软件更新、课程材料或订阅提醒，补齐时间、时区、来源、输出位置和停止条件。点「复制模板」，交给支持定时任务的客户端。</p><p class="note">到目标客户端的任务列表核对下一次执行时间和权限。只有模板、没有任务条目时还没有安排成功。取消或改时间也在目标客户端操作。</p></div></details><details data-topic="协作中心"><summary><em>13 · 分工</em><strong>把一项工作拆给多个助手</strong><small>协作中心</small></summary><div><p class="item"><b>1</b>在「方案」先用「单模型工作」熟悉操作。多步任务先「另存方案」，给副本取名。旧配置缺少新模板时点「补齐预设」，检查后「保存并启用」。</p><p class="item"><b>2</b>用「＋ 添加角色」并按顺序填写。Hub 负责拆任务，Executor 执行，Advisor 处理难题，Reviewer 对照要求验收。角色可以改名，选择「客户端与模型」及「备用」。用箭头排序，取消勾选暂停某步。</p><p class="item"><b>3</b>点「保存并启用」。在「本次任务」填入目标。先只点第一步「派单预览」，核对职责、正文、目标和可能费用。点「确认派单」才会实际发送，等待回执再关弹窗。</p><p class="item"><b>4</b>直接派单支持 Codex 和 OpenCode。其他入口出现「手动交接」时，点「复制任务」，去目标客户端选好模型并发送。拿回答复后粘回任务框。有自动回执时可点「将答复作为下一步输入」，删去无关信息再执行下一步。</p><p class="item"><b>5</b>限流先核实上次是否已经执行，再用「预览备用」或「本次改用备用」检查新目标。每步单独确认，防止重复改文件。调整模型只影响该方案，不会把已有对话切到另一个模型。</p><p class="item"><b>6</b>「任务流」看桥接事件，「用量校准」查看任务卡、演示和校准，「迷你监控」看简要状态。演示数据不能用于验收。手工复制的任务不会计入桥接调用。</p><blockquote><span>示例分工：第一步让 Gemini 整理需求和验收表。第二步让 Codex 按表实现并提供测试结果。第三步让另一位助手只读复核。最后把实测结果、未通过项和下一步写回同名项目。</span><button type="button" data-copy>复制示例</button></blockquote><p class="note">关闭窗口前另存重要答复。不要让两位助手同时修改同一文件。「恢复预设」可能丢失自定义安排，「重新载入」会放弃未保存编辑，先保留副本。</p></div></details><details data-topic="模型管理"><summary><em>14 · 分工</em><strong>换模型时改哪一处</strong><small>模型管理</small></summary><div><p class="item"><b>1</b>想改变推荐结果，去「五助手能力管理」。勾选助手能承担的工作与「参与推荐」，点「保存能力」。这只改变推荐，不会授予权限或开通服务。</p><p class="item"><b>2</b>想换协作角色，先「同步目录」，再到「协作中心 → 方案」更换对应角色的客户端和型号。缺型号时用「注册协作模型」，填写客户端实际支持的准确 ID，回方案选择后保存。</p><p class="item"><b>3</b>想改变快捷派单，调整「快捷派单顺序」的上下箭头，点「保存顺序和模型」。点「检查本地可用性」核实目录，再用「通过桥接派单」预览内容。</p><p class="item"><b>4</b>「模型对照」看用途和本机记录的价格，「最近调用与耗时」看实际桥接记录。新模型上线时先用一个不含资料的小任务试跑，再替换主力。</p><p class="note">「检查本地可用性」不能证明联网、登录或付费请求一定成功。遇限流自动换模型的开关仅适用于快捷桥接派单，同一段文字可能交给多家服务。</p></div></details><details data-topic="额度统计"><summary><em>15 · 分工</em><strong>该等重置还是换助手</strong><small>额度统计</small></summary><div><p class="item"><b>1</b>核对账号、采集时间，再看五小时和每周余量。两个限制都要看。点「刷新额度」查询读数，频繁点击受间隔限制，横线表示缺少有效读数。</p><p class="item"><b>2</b>用「填写余量与保护线」登记剩余百分比、预计重置时间和额度关系。例如只剩 8%，你设置的保护线为 10%，有匹配的新读数时协作步骤会提醒换人。</p><p class="item"><b>3</b>手填数据超过 30 分钟失效。到原客户端核实，再更新或重新核实。倒计时按本机时间计算。不同产品可能共用额度，不能把百分比相加。</p><p class="item"><b>4</b>「桥接用量估算」只统计经工作台发出的相关调用。「手动校准」只调整本地记录。实际可用量、扣费和重置以服务商客户端为准。</p><p class="note">保护线用于提醒，不能当作强制消费上限。长任务先保存交接再切换，避免下一位助手从头探索。</p></div></details><details data-topic="连接诊断"><summary><em>16 · 维护</em><strong>故障排查，按症状逐步检查</strong><small>连接诊断</small></summary><div><p class="item"><b>1</b>软件打不开。先从开始菜单打开原客户端。能打开再回工作台看「基础检测」。启动入口、运行状态、记忆接口、模型真正能回答问题，是四项不同的检查。</p><p class="item"><b>2</b>四个接口不通。点「检测四个连接」，看是哪一项失败。到「迁移与接入」核对对应程序和脚本位置，重启受影响的客户端并新开对话。不要清空整库或重装其他助手。</p><p class="item"><b>3</b>读不到记忆先查范围、回收站和项目名。MCP 单次最多返回四条。若只能搜到手记，检查是否已允许本机索引、勾选了相关来源，再点「同步」。</p><p class="item"><b>4</b>Gemini 测试失败时，检查本次随机码、授权的测试文件夹和 reply.txt。过期或其他项目的回执不能证明本次测试通过。没有本机文件权限时，使用单文件手动交接。</p><p class="item"><b>5</b>「测试报告」可以登记、生成测试任务和导出。手填通过不代表服务可用。未授权读取额度时先用客户端核对，避免把未知当成零。</p><p class="item"><b>6</b>移动目录后找不到记忆工具时，核对「迁移与接入」中的位置。先备份配置，确认旧版归属，再重新接入并重启助手。</p><p class="note">求助时只给页面、操作步骤、错误短句和时间。截图先遮住账号、路径、聊天内容和凭据。</p></div></details><details data-topic="备份恢复"><summary><em>17 · 维护</em><strong>改动前留后路，出错后如何选恢复方式</strong><small>备份恢复</small></summary><div><p class="item"><b>1</b>大批导入、整理或迁移前先点「立即备份」。等列表出现新时间，点「打开文件夹」确认文件存在。自动快照保留 14 个运行日，手动快照单独保留。</p><p class="item"><b>2</b>只改错一段文字，先看条目的「历史版本」。删错一条先去「回收站」。跨项目大量改错才考虑整库恢复。</p><p class="item"><b>3</b>整库恢复前暂停助手写入，另存近期成果并再拍一次当前快照。核对目标时间，选「恢复此版本」。恢复前程序也会先备份当前库。</p><p class="item"><b>4</b>恢复后检查最近记录、项目任务、可见范围与同步来源，再让助手读取一条已知摘要。选错版本时查找恢复前的快照。</p><p class="note">快照用于记忆、历史版本、项目和偏好。项目源文件、外部聊天、登录状态、桥接程序和客户端配置需分别保管。不要把唯一备份只放在原硬盘。</p></div></details><details data-topic="迁移与接入"><summary><em>18 · 维护</em><strong>公开版安装、换机、升级和卸载</strong><small>迁移与接入</small></summary><div><p class="item"><b>1</b>Windows 10 或 11 的 64 位系统需要 .NET Framework 4.8、Microsoft Edge WebView2。安装器仅为当前用户安装，内置 Python 和 Node.js，无需 Docker。第一次全新安装为空库，重装可能读到之前的数据。</p><p class="item"><b>2</b>换电脑时先在原机点「导出个人迁移包」。按显示路径取回自己的 PRIVATE-*.aihub，单独安全传递。它未加密，不要公开或提交到代码仓库。</p><p class="item"><b>3</b>新机先完成安装，备份目标库。用「选择文件 → 导入并恢复」，在浏览器里也可粘贴完整路径。导入会覆盖目标库。核对项目与记忆，修正旧目录，逐个接入新机助手。</p><p class="item"><b>4</b>升级时先备份、托盘完全退出，再运行新安装器。不要同时启动两个安装器。升级后核对数据位置、最近项目和连接。不要向他人分发安装后目录。</p><p class="item"><b>5</b>卸载前先退出相关助手，展开每个已接入客户端点「断开本版连接」，从托盘完全退出。打开 Windows「设置 → 应用 → 已安装的应用」找到 AI Hub Community 卸载。数据仍保留在 %LOCALAPPDATA%\AIHubCommunity\Data。重装会继续使用。</p><p class="item"><b>6</b>「分享给他人 / 离线升级」可以选本地发布清单 JSON，查看版本号、文件名和校验值。同版本的文档更新也要核对哈希。在 PowerShell 输入 Get-FileHash -Algorithm SHA256 -LiteralPath 后加空格和带引号的安装包完整路径，逐位比较。页面不代替文件校验。</p><p class="note">私人迁移包包含记忆、历史版本、项目和偏好。原始会话、项目文件、登录状态及密钥需要另行处理。「重置数据」会清空当前记忆、项目和偏好，关闭自动索引，仍可能留下快照与日志。</p></div></details><details data-topic="实时工作台"><summary><em>4.1 · 协作</em><strong>实时工作台</strong><small>监控与模型</small></summary><p>按目录载入项目，查看角色、在办任务及回执。展开角色分工，修改名称、客户端及主备模型并保存。已批准的批次保留原分工。</p></details><details data-topic="项目协作流"><summary><em>4.1 · 协作</em><strong>项目协作流</strong><small>监控与模型</small></summary><p>发起任务后先查看架构，再编辑各分工的依赖编号和文件范围。清空依赖可并行。预览后批准才会执行。</p></details><details data-topic="任务与回执"><summary><em>4.1 · 协作</em><strong>任务与回执</strong><small>监控与模型</small></summary><p>按请求号、角色或目标查找派单与回执。人工交接需在发起任务窗口核对编号并确认。结果不明时请先查账。</p></details><details data-topic="系统设置"><summary><em>19 · 维护</em><strong>控制自动同步、导入与隐私</strong><small>系统设置</small></summary><div><p class="item"><b>1</b>「同步和启动」控制工作台登录启动、检查间隔和数据来源。取消来源后点「保存设置」，停止该来源后续导入与历史查找，已有记忆不会自动消失。它与助手主动调用 MCP 属于不同路径。</p><p class="item"><b>2</b>「排除路径或文件名」每行填一个有辨识度的片段。先小范围测试。处理已有敏感条目时单独调整权限或移入回收站，还要检查导出和备份。</p><p class="item"><b>3</b>已允许本机索引后，导入前先做快照。用「打开导入目录」，先放一份脱敏 .md 测试文件，确保已勾选「导入」，保存设置，去「共享记忆 → 同步」按标题确认。ChatGPT 导出的 conversations.json 也在此导入，先筛掉私人会话。</p><p class="item"><b>4</b>「派单与隐私」允许明确派单限流时换模型。材料有保密要求时关闭并保存。本版仅允许本机访问，不提供局域网副屏。</p><p class="note">导入内容默认共享，程序过滤无法保证去掉所有隐私。不要把完整私人聊天包、密码文件或备份丢进导入目录。</p></div></details></div><script>
-function bindBook(topic){
- const root=document.getElementById('book'),ds=[...root.querySelectorAll('details')],q=root.querySelector('input')
- const filter=()=>{
-  const terms=q.value.trim().toLowerCase().split(/\s+/)
-  ds.forEach(d=>{d.hidden=!terms.every(t=>d.textContent.toLowerCase().includes(t));d.open=!d.hidden&&(!!q.value.trim()||d===ds[0])})
-  const n=ds.filter(d=>!d.hidden).length
-  root.querySelector('[role=status]').textContent=n?n+' / '+ds.length+' 章':'没有匹配，试试更短的词'
- }
- q.oninput=filter;filter()
- root.querySelector('[data-all]').onclick=()=>ds.forEach(d=>d.open=!d.hidden)
- root.querySelector('[data-close]').onclick=()=>ds.forEach(d=>d.open=false)
- root.querySelector('[data-reset]').onclick=()=>{q.value='';filter();q.focus()}
- root.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
-  const s=b.previousElementSibling
-  try{await navigator.clipboard.writeText(s.textContent);b.textContent='已复制'}
-  catch{window.getSelection().selectAllChildren(s);b.textContent='已选中，请按 Ctrl+C'}
- })
- root.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{go(b.dataset.go);window.scrollTo(0,0)})
- if(topic){const group=ds.filter(x=>x.dataset.topic===topic);const d=group[0];if(d){ds.forEach(x=>x.open=group.includes(x));d.scrollIntoView({block:'center'})}}
-}
-bindBook();</script></body><script>/* H021 Stage 2D Theme Controller */
-(function(){
-  const KEY='aihub_theme_v1';
-  const PRESETS=[
-    {id:'deep-sea',name:'深海',mode:'dark',accent:'#68e4c3'},
-    {id:'snow-white',name:'雪白',mode:'light',accent:'#006f59'},
-    {id:'starry-purple',name:'星空紫',mode:'dark',accent:'#c084fc'},
-    {id:'ocean-blue',name:'深海蓝',mode:'dark',accent:'#38bdf8'},
-    {id:'forest-green',name:'森林绿',mode:'dark',accent:'#4ade80'},
-    {id:'warm-amber',name:'暖橙灰',mode:'dark',accent:'#fb923c'}
-  ];
-  const DEF={preset:'deep-sea',mode:'dark',accent:'',fontScale:'md',density:'normal'};
-  function loadTheme(){
-    try{
-      const raw=localStorage.getItem(KEY);
-      if(raw){
-        const parsed=JSON.parse(raw);
-        if(parsed && typeof parsed==='object') return Object.assign({},DEF,parsed);
-      }
-    }catch(e){}
-    if(localStorage.getItem('light')==='1') return Object.assign({},DEF,{preset:'snow-white',mode:'light'});
-    return Object.assign({},DEF);
-  }
-  function resolveMode(m){
-    if(m==='system') return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-    return m==='light' ? 'light' : 'dark';
-  }
-  function applyTheme(cfg){
-    const c=Object.assign({},DEF,cfg||{});
-    const eff=resolveMode(c.mode);
-    const preset=(eff==='light' && c.preset==='deep-sea') ? 'snow-white' : (eff==='dark' && c.preset==='snow-white' ? 'deep-sea' : c.preset);
-    document.body.dataset.themePreset=preset;
-    document.body.dataset.themeMode=c.mode;
-    document.body.dataset.fontScale=c.fontScale||'md';
-    document.body.dataset.density=c.density||'normal';
-    document.body.classList.toggle('light', eff==='light');
-    if(c.accent && /^#[0-9a-fA-F]{6}$/.test(c.accent)){
-      document.body.style.setProperty('--hi', c.accent);
-    }else{
-      document.body.style.removeProperty('--hi');
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BZBS AI Hub Next v5.0.0 — 离线使用与迁移手册</title>
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --bg-canvas: #0b1120;
+      --bg-surface: #111827;
+      --bg-elevated: #182235;
+      --bg-hover: #1e293b;
+      --bg-code: #090e1a;
+      --border-subtle: #1e293b;
+      --border-default: #293548;
+      --border-strong: #3b4c66;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --brand-primary: #3b82f6;
+      --brand-hover: #2563eb;
+      --brand-soft: rgba(59, 130, 246, 0.15);
+      --ok: #10b981;
+      --ok-bg: rgba(16, 185, 129, 0.12);
+      --ok-border: rgba(16, 185, 129, 0.35);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.13);
+      --warn-border: rgba(245, 158, 11, 0.4);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.13);
+      --danger-border: rgba(239, 68, 68, 0.4);
+      --shield: #14b8a6;
+      --shield-bg: rgba(20, 184, 166, 0.13);
+      --shield-border: rgba(20, 184, 166, 0.38);
+      --mark-bg: rgba(245, 158, 11, 0.35);
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+      --font-sans: "Segoe UI Variable Text", "Microsoft YaHei UI", "PingFang SC", system-ui, -apple-system, sans-serif;
+      --font-mono: "Cascadia Mono", "Consolas", "SFMono-Regular", ui-monospace, monospace;
     }
-    try{
-      localStorage.setItem(KEY, JSON.stringify(c));
-      localStorage.setItem('light', eff==='light' ? '1' : '0');
-    }catch(e){}
-    return c;
-  }
-  function resetTheme(){ return applyTheme(DEF); }
-  function renderThemeCard(){
-    const c=loadTheme();
-    const presetsHtml=PRESETS.map(p=>`<button type="button" class="${c.preset===p.id?'active':''}" onclick="AIHubTheme.set({preset:'${p.id}',mode:'${p.mode}'});if(typeof render==='function')render()">${p.name}</button>`).join('');
-    return `<div class="card theme-panel" id="themeSettingsCard"><h3>外观与主题设置</h3>
-      <div class="row"><label>主题预设</label><div class="theme-swatches">${presetsHtml}</div></div>
-      <div class="row">
-        <label>明暗模式 <select onchange="AIHubTheme.set({mode:this.value});if(typeof render==='function')render()">
-          <option value="dark" ${c.mode==='dark'?'selected':''}>深色</option>
-          <option value="light" ${c.mode==='light'?'selected':''}>浅色</option>
-          <option value="system" ${c.mode==='system'?'selected':''}>跟随系统</option>
-        </select></label>
-        <label>自定义强调色 <input type="color" value="${c.accent||'#68e4c3'}" onchange="AIHubTheme.set({accent:this.value})"></label>
-        <label>字体大小 <select onchange="AIHubTheme.set({fontScale:this.value})">
-          <option value="sm" ${c.fontScale==='sm'?'selected':''}>小</option>
-          <option value="md" ${c.fontScale==='md'?'selected':''}>标准</option>
-          <option value="lg" ${c.fontScale==='lg'?'selected':''}>大</option>
-        </select></label>
-        <label>界面密度 <select onchange="AIHubTheme.set({density:this.value})">
-          <option value="compact" ${c.density==='compact'?'selected':''}>紧凑</option>
-          <option value="normal" ${c.density==='normal'?'selected':''}>标准</option>
-          <option value="comfortable" ${c.density==='comfortable'?'selected':''}>舒展</option>
-        </select></label>
-        <button type="button" onclick="AIHubTheme.reset();if(typeof render==='function')render()">恢复默认</button>
-      </div></div>`;
-  }
-  window.AIHubTheme={
-    PRESETS:PRESETS,
-    load:loadTheme,
-    apply:applyTheme,
-    set:function(patch){ return applyTheme(Object.assign(loadTheme(), patch||{})); },
-    reset:resetTheme,
-    renderCard:renderThemeCard
-  };
-  if(document.body) applyTheme(loadTheme());
-  else document.addEventListener('DOMContentLoaded', ()=>applyTheme(loadTheme()));
-  if(window.matchMedia){
-    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', ()=>{
-      const c=loadTheme(); if(c.mode==='system') applyTheme(c);
-    });
-  }
-  window.theme=function(){
-    const c=loadTheme();
-    const nextMode=document.body.classList.contains('light') ? 'dark' : 'light';
-    applyTheme(Object.assign(c,{mode:nextMode,preset:nextMode==='light'?'snow-white':'deep-sea'}));
-  };
 
-  if(typeof window.extend24==='function'){
-    const _origExt24=window.extend24;
-    window.extend24=function(){
-      const r=_origExt24.apply(this,arguments);
-      try{
-        const stage=document.getElementById('stage');
-        const head=document.getElementById('head');
-        if(stage && head && head.textContent.trim()==='系统设置' && !document.getElementById('themeSettingsCard')){
-          const wrap=document.createElement('div');
-          wrap.innerHTML=renderThemeCard();
-          stage.appendChild(wrap.firstElementChild);
-        }
-      }catch(e){}
-      return r;
-    };
-  }
-})();</script><script>/* H021 Stage 3 (F) Project Demand Intake UI */
-(function(){
-  function renderIntakeCard(){
-    return `<div class="card" id="projectIntakeCard">
-      <div class="row"><h3 class="grow">项目需求规划</h3><button class="primary" data-launch25>发起任务 / 审批与回执</button></div>
-      <div class="row">
-        <label class="grow">本机项目目录 <input id="intakeRoot" placeholder="与任务看板共用"></label>
-        <label>项目名 <input id="intakeProject" placeholder="须与本机绑定一致"></label>
+    [data-theme="light"] {
+      --bg-canvas: #f4f6fa;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f8fafc;
+      --bg-hover: #eef2f7;
+      --bg-code: #0f172a;
+      --border-subtle: #e2e8f0;
+      --border-default: #cbd5e1;
+      --border-strong: #94a3b8;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --brand-primary: #2563eb;
+      --brand-hover: #1d4ed8;
+      --brand-soft: rgba(37, 99, 235, 0.1);
+      --ok: #059669;
+      --ok-bg: rgba(5, 150, 105, 0.09);
+      --ok-border: rgba(5, 150, 105, 0.3);
+      --warn: #d97706;
+      --warn-bg: rgba(217, 119, 6, 0.09);
+      --warn-border: rgba(217, 119, 6, 0.34);
+      --danger: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.08);
+      --danger-border: rgba(220, 38, 38, 0.32);
+      --shield: #0d9488;
+      --shield-bg: rgba(13, 148, 136, 0.09);
+      --shield-border: rgba(13, 148, 136, 0.32);
+      --mark-bg: rgba(245, 158, 11, 0.32);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code, pre, .mono { font-family: var(--font-mono); }
+
+    /* 顶部固定栏 */
+    .doc-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 60px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--brand-primary), var(--shield));
+      color: #fff;
+      font-weight: 700;
+      font-size: 13.5px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 14.5px;
+      white-space: nowrap;
+    }
+
+    .brand-tag {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      justify-content: flex-end;
+      max-width: 680px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 380px;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-default);
+      border-radius: 7px;
+      color: var(--text-primary);
+      padding: 7px 66px 7px 12px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--brand-primary);
+    }
+
+    .search-count {
+      position: absolute;
+      right: 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-default);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--border-default);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .pill-brand { background: var(--brand-soft); border-color: rgba(59, 130, 246, 0.35); color: var(--brand-primary); }
+    .pill-shield { background: var(--shield-bg); border-color: var(--shield-border); color: var(--shield); }
+    .pill-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+    .pill-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+    .pill-danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+
+    /* 主体双栏布局 */
+    .doc-layout {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 276px minmax(0, 1fr);
+      gap: 28px;
+      padding: 24px 22px 64px;
+      align-items: start;
+    }
+
+    .toc-sidebar {
+      position: sticky;
+      top: 82px;
+      max-height: calc(100vh - 104px);
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px 12px;
+    }
+
+    .toc-heading {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      padding: 2px 10px 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 8px;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 7px 10px;
+      border-radius: 7px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      line-height: 1.4;
+      margin-bottom: 2px;
+      border-left: 2px solid transparent;
+    }
+
+    .toc-link:hover { background: var(--bg-hover); color: var(--text-primary); }
+    .toc-link.is-active {
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+      border-left-color: var(--brand-primary);
+      font-weight: 600;
+    }
+    .toc-sub { padding-left: 22px; font-size: 12.2px; color: var(--text-muted); }
+
+    /* 文档内容区 */
+    .doc-main {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-elevated) 100%);
+      border: 1px solid var(--border-default);
+      border-radius: 14px;
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-title {
+      margin: 0 0 8px;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-desc {
+      margin: 0 0 14px;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .chapter-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 24px 28px;
+      scroll-margin-top: 78px;
+    }
+
+    .chapter-card.is-hidden { display: none; }
+
+    .chapter-title {
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 19px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-block {
+      margin-top: 20px;
+      scroll-margin-top: 80px;
+    }
+    .section-block.is-hidden { display: none; }
+
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    p { margin: 8px 0; color: var(--text-secondary); }
+    ul, ol { margin: 8px 0; padding-left: 22px; color: var(--text-secondary); }
+    li { margin-bottom: 5px; }
+    strong { color: var(--text-primary); }
+
+    p code, li code, td code {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      color: var(--text-primary);
+    }
+
+    /* 提示框 */
+    .callout {
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      border: 1px solid var(--border-default);
+      background: var(--bg-elevated);
+      font-size: 13.5px;
+    }
+    .callout-title { font-weight: 700; margin-bottom: 4px; color: var(--text-primary); }
+    .callout-shield { background: var(--shield-bg); border-color: var(--shield-border); }
+    .callout-warn { background: var(--warn-bg); border-color: var(--warn-border); }
+    .callout-danger { background: var(--danger-bg); border-color: var(--danger-border); }
+    .callout-ok { background: var(--ok-bg); border-color: var(--ok-border); }
+
+    /* 表格 */
+    .table-box {
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      margin: 12px 0;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.2px; }
+    th, td {
+      padding: 10px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+    th { background: var(--bg-elevated); font-weight: 600; color: var(--text-primary); white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+
+    /* 代码块与一键复制 */
+    .code-wrap {
+      position: relative;
+      margin: 10px 0 14px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-default);
+      background: var(--bg-code);
+    }
+    .code-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+    .copy-btn {
+      appearance: none;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: transparent;
+      color: #e2e8f0;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.1); }
+    pre {
+      margin: 0;
+      padding: 12px 14px;
+      overflow-x: auto;
+      color: #e2e8f0;
+      font-size: 12.6px;
+      line-height: 1.55;
+    }
+
+    /* 报错词典折叠/卡片 */
+    .err-grid { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
+    .err-item {
+      border: 1px solid var(--border-default);
+      background: var(--bg-elevated);
+      border-radius: 10px;
+      padding: 15px 18px;
+    }
+    .err-item.is-hidden { display: none; }
+    .err-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .err-title { font-weight: 700; font-size: 14.5px; color: var(--text-primary); }
+
+    .empty-search {
+      display: none;
+      padding: 36px 20px;
+      text-align: center;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-default);
+      border-radius: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 960px) {
+      .doc-layout { grid-template-columns: 1fr; }
+      .toc-sidebar { position: static; max-height: none; }
+      .brand-tag { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="doc-header">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">BZ</div>
+      <div class="brand-text">
+        <span class="brand-name">BZBS AI Hub Next v5.0.0 使用手册</span>
+        <span class="brand-tag">100% 离线可用 · 零外链 CDN · SPDX: LicenseRef-MITNC-1.0</span>
       </div>
-      <div class="row">
-        <label class="grow">项目目标 <input id="intakeGoal" placeholder="输入清晰目标（脱敏）"></label>
-        <label>执行模式 <select id="intakeMode">
-          <option value="plan_only" selected>仅规划（默认）</option>
-          <option value="manual">手动</option>
-          <option value="stage_confirm">逐阶段确认</option>
-          <option value="continuous_authorized">授权内连续</option>
-        </select></label>
+    </div>
+
+    <div class="header-controls">
+      <div class="search-wrap">
+        <input
+          type="search"
+          id="doc-search"
+          class="search-input"
+          placeholder="搜索安装、MCP 配置、报错原文（按 / 聚焦）..."
+          aria-label="搜索手册内容"
+        />
+        <span class="search-count" id="search-count">全文</span>
       </div>
-      <div class="row">
-        <label class="grow">版本边界 <input id="intakeBoundary" placeholder="例如 dev/4.0 隔离分支，不改现用版"></label>
-        <label class="grow">验收与终止条件 <input id="intakeStop" placeholder="测试全过 / 触限停下 / 重大阻塞暂停"></label>
-      </div>
-      <div class="row">
-        <button id="intakePreviewBtn" data-operation="preview">预览项目与绑定</button>
-        <label><input type="checkbox" id="intakeIdle"> 已核实目标空闲</label>
-        <button id="intakeSubmit" data-operation="submit" disabled>仅提交规划</button>
-      </div>
-      <p class="muted">提交会调用绑定的 Codex，会消耗额度。所有模式只申请计划，不自动执行。停止条件包括用户停止、额度保护与重大阻塞。</p>
-      <div class="row">
-        <label class="grow">需求编号 <input id="intakeDemand" placeholder="DEM-…"></label>
-        <button data-operation="status">查询计划与接单</button>
-        <label class="grow">批次号 <input id="intakeBatch"></label>
-        <button data-operation="progress">查看进度与恢复</button>
-      </div>
-      <details><summary>一次性恢复决策</summary>
-        <p>仅限已验证且等待 Codex 额度的任务。请先查看进度，核对本机绑定与脱敏证据。到期后检查登录、额度、暂停和目标空闲，最多发送一次阶段验收请求。不会重做原任务或唤醒休眠电脑。</p>
-        <div class="row">
-          <label>任务号 <input id="wakeTask" placeholder="T01"></label>
-          <button data-operation="arm">授权一次恢复</button>
-          <button data-operation="disarm">取消定时恢复</button>
+      <button type="button" class="btn" id="btn-clear-search" style="display:none;">清除</button>
+      <button type="button" class="btn" id="btn-theme">浅色主题</button>
+    </div>
+  </header>
+
+  <div class="doc-layout">
+    <aside class="toc-sidebar" aria-label="章节导航">
+      <div class="toc-heading">手册章节导航</div>
+      <a class="toc-link is-active" href="#ch1">第 1 章：版本选择与从零安装</a>
+      <a class="toc-link toc-sub" href="#ch1-modes">1.1 三种模式选型对比</a>
+      <a class="toc-link toc-sub" href="#ch1-smartscreen">1.2 SmartScreen 与 SHA-256 核验</a>
+      <a class="toc-link toc-sub" href="#ch1-install">1.3 Setup.exe 与 ZIP 解压步骤</a>
+      <a class="toc-link toc-sub" href="#ch1-webview2">1.4 WebView2 检测与浏览器回退</a>
+
+      <a class="toc-link" href="#ch2">第 2 章：首次启动与六大界面详解</a>
+      <a class="toc-link toc-sub" href="#ch2-overview">2.1 顶栏与系统总览</a>
+      <a class="toc-link toc-sub" href="#ch2-memory">2.2 共享记忆库与脱敏预览</a>
+      <a class="toc-link toc-sub" href="#ch2-workbench">2.3 协作工作台与只读对账</a>
+      <a class="toc-link toc-sub" href="#ch2-routing">2.4 路由、五助手诊断与迁移更新</a>
+
+      <a class="toc-link" href="#ch3">第 3 章：五大 AI 助手逐行接入</a>
+      <a class="toc-link toc-sub" href="#ch3-configs">3.1 五大助手配置文件与片段</a>
+      <a class="toc-link toc-sub" href="#ch3-verify">3.2 重启顺序与验收测试口令</a>
+
+      <a class="toc-link" href="#ch4">第 4 章：MITNC-1.0 合规护盾与桥接</a>
+      <a class="toc-link toc-sub" href="#ch4-gates">4.1 自动探测、手动锁与四道关卡</a>
+
+      <a class="toc-link" href="#ch5">第 5 章：旧版平滑升级、换机与回滚</a>
+      <a class="toc-link toc-sub" href="#ch5-parallel">5.1 并行试用、迁移与一键回滚</a>
+
+      <a class="toc-link" href="#ch6">第 6 章：精准报错词典（12+ 场景）</a>
+    </aside>
+
+    <main class="doc-main" id="doc-content">
+      <section class="hero-card">
+        <h1 class="hero-title">BZBS AI Hub Next (v5.0.0) 官方离线使用与排障手册</h1>
+        <p class="hero-desc">
+          极简多模型协作工作台与跨助手共享记忆中心。本手册涵盖从零安装、SmartScreen SHA-256 指纹核验、六大控制台视图、五大 AI 助手逐行 MCP 配置、MITNC-1.0 合规护盾、旧版零风险迁移及 12 类常见报错逐条 PowerShell 排查命令。
+        </p>
+        <div class="hero-badges">
+          <span class="pill pill-brand mono">v5.0.0</span>
+          <span class="pill pill-shield mono">LicenseRef-MITNC-1.0</span>
+          <span class="pill pill-ok mono">127.0.0.1 本地回环隔离</span>
+          <span class="pill mono">Python 3.12 标准库 · 零外部 CDN</span>
         </div>
-      </details>
-      <details><summary>快捷派单预览</summary><div class="row">
-        <label>方式 <select id="routeMode"><option value="smart">智能</option><option value="order">顺序</option><option value="pinned">指定</option></select></label>
-        <label>任务 <select id="routeComplexity"><option value="simple">简单</option><option value="complex">复杂</option></select></label>
-        <label>指定通道 <select id="routeChannel"><option>opencode</option><option>gemini_web</option><option>codex</option><option>deepseek</option><option>kimi</option><option>glm</option></select></label>
-        <label>指定模型 <input id="routeModel"></label>
-        <button data-operation="route">检查路由与隐私</button>
-      </div><small>使用上方脱敏目标。预览不发消息，执行时仍须在看板确认负责人和权限。</small></details>
-      <pre id="intakePreviewOut" style="white-space:pre-wrap;overflow-wrap:anywhere" aria-live="polite"></pre>
-    </div>`;
-  }
-  function attach(card){
-    const el=id=>card.querySelector('#'+id)
-    const value=id=>el(id).value.trim()
-    const output=el('intakePreviewOut')
-    const submit=el('intakeSubmit')
-    const cfg=typeof cfg24==='object' && cfg24 || {}
-    el('intakeRoot').value=cfg.boardRoot||''
-    el('intakeProject').value=cfg.planner30?.project||''
-    card.querySelector('[data-launch25]').onclick=()=>launch25(Object.fromEntries(Object.entries({root:value('intakeRoot'),project:value('intakeProject'),demand_id:value('intakeDemand')}).filter(([k,v])=>v)))
-    let key='', busy=false
-    function invalidate(){ key='';submit.disabled=true }
-    card.addEventListener('input',e=>{if(e.target.id!=='intakeIdle')invalidate()})
-    card.addEventListener('click',async e=>{
-      const op=e.target.dataset.operation
-      if(!op||busy)return
-      const q=cfg.pool?.Codex||cfg.pool?.['Codex · default']
-      const data={op:'checkpoint',mode:'workbench_'+op,root:value('intakeRoot'),project:value('intakeProject'),
-        execution:value('intakeMode'),goal:value('intakeGoal'),boundary:value('intakeBoundary'),
-        criteria:value('intakeStop'),demand_id:value('intakeDemand'),batch:value('intakeBatch'),
-        routing:value('routeMode'),complexity:value('routeComplexity'),channel:value('routeChannel'),
-        model:value('routeModel'),prompt:value('intakeGoal'),limit:Math.max(10,Number(cfg.limit)||10)}
-      if(op==='arm'||op==='disarm'){
-        data.task_id=value('wakeTask')
-        if(!data.root||!data.project||!data.batch||!data.task_id){output.textContent='请填写目录、项目、批次和任务号';return}
-        const action=op==='arm'?'注册一次 Windows 定时任务，允许发送一次已核对的验收摘要并消耗 Codex 额度':'取消该任务的定时恢复'
-        if(!confirm([action,data.root,data.project,data.batch,data.task_id].join('\\n')))return
-        data.confirmed=true
+      </section>
+
+      <div class="empty-search" id="empty-search">
+        未找到与当前关键词匹配的章节或报错条目，请尝试缩短关键词（例如输入 <code>8775</code>、<code>WebView2</code>、<code>MITNC</code>、<code>脱敏</code> 或 <code>.aihub</code>）。
+      </div>
+
+      <!-- 第 1 章 -->
+      <article class="chapter-card" id="ch1">
+        <h2 class="chapter-title"><span class="pill pill-brand">第 1 章</span> 版本选择与从零安装（精确到每一步点击）</h2>
+
+        <div class="section-block" id="ch1-modes">
+          <h3>1.1 三种运行模式选型对比</h3>
+          <p>系统采用单一源码树，通过 <code>--edition</code> 参数或根目录下的 <code>edition.txt</code> 自动隔离端口、数据路径与本机索引默认授权策略：</p>
+          <div class="table-box">
+            <table>
+              <thead>
+                <tr>
+                  <th>版本 / 模式</th>
+                  <th>默认监听地址</th>
+                  <th>默认数据目录</th>
+                  <th>本机索引默认策略</th>
+                  <th>推荐场景</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Community 安装版</strong><br/><code>community</code></td>
+                  <td><code>http://127.0.0.1:18777/</code></td>
+                  <td><code>%LOCALAPPDATA%\AIHubCommunity\Data</code></td>
+                  <td>默认关闭（需显式授权）</td>
+                  <td>新机器标准固定部署、程序与用户数据分离管理</td>
+                </tr>
+                <tr>
+                  <td><strong>Portable 便携版</strong><br/><code>portable</code></td>
+                  <td><code>http://127.0.0.1:18776/</code></td>
+                  <td><code>&lt;安装目录&gt;\Data</code></td>
+                  <td>默认关闭（需显式授权）</td>
+                  <td>解压即用、移动工作区携带、<strong>与旧版 8775 端口并行试用</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Personal 个人版</strong><br/><code>personal</code></td>
+                  <td><code>http://127.0.0.1:8775/</code></td>
+                  <td><code>&lt;项目目录&gt;\Data</code></td>
+                  <td>默认启用只读增量索引</td>
+                  <td>开发者源码直启、个人主力工作台正式接管 <code>8775</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>安装前可在 Windows PowerShell 5.1 中检查 Python 3.12 环境（可选检查 Node.js 18+ 用于 MCP Bridge）：</p>
+          <div class="code-wrap">
+            <div class="code-bar"><span>PowerShell 5.1</span><button type="button" class="copy-btn">复制</button></div>
+            <pre><code>python --version
+py -3.12 --version
+node --version</code></pre>
+          </div>
+        </div>
+
+        <div class="section-block" id="ch1-smartscreen">
+          <h3>1.2 Windows SmartScreen「未知发布者」弹窗：先核对 SHA-256 再安全放行</h3>
+          <div class="callout callout-warn">
+            <div class="callout-title">遇到「Windows 已保护你的电脑（未知发布者）」蓝色弹窗怎么办？</div>
+            开源社区构建未附带商业付费 EV 签名证书，Windows Defender SmartScreen 首次拦截属于正常现象。<strong>请严格执行以下 4 步核验 SHA-256 一致后再放行，绝不盲目点击运行：</strong>
+          </div>
+          <ol>
+            <li>将安装包（如 <code>Setup.exe</code> 或便携版 <code>.zip</code>）与官方同版本发布的 <code>SHA256SUMS.txt</code>（或 <code>release-5.0.0.json</code>）下载到同一文件夹。</li>
+            <li>在该文件夹空白处按住 <strong><code>Shift</code> + 鼠标右键</strong>，点击 <strong>「在此处打开 PowerShell 窗口」</strong>。</li>
+            <li>执行以下 PowerShell 命令自动计算并核对 64 位 SHA-256 哈希值：</li>
+          </ol>
+          <div class="code-wrap">
+            <div class="code-bar"><span>PowerShell 5.1 — 核验安装包 SHA-256 并解除下载锁定</span><button type="button" class="copy-btn">复制</button></div>
+            <pre><code>$actual = (Get-FileHash -Path ".\Setup.exe" -Algorithm SHA256).Hash.ToLower()
+$hit = Select-String -Path ".\SHA256SUMS.txt" -Pattern $actual -SimpleMatch
+if ($hit) {
+    Write-Host "SHA-256 校验完全一致: $actual" -ForegroundColor Green
+    Unblock-File -Path ".\Setup.exe"
+} else {
+    Write-Host "严重警告：SHA-256 不匹配，请立即删除该文件！" -ForegroundColor Red
+}</code></pre>
+          </div>
+          <ol start="4">
+            <li>确认绿色通过后：若为 ZIP 包，先对其执行 <code>Unblock-File</code>（或右键「属性」→ 勾选底部「解除锁定」→「确定」）再解压；若双击 EXE 仍看到 SmartScreen 蓝框，点击 <strong>「更多信息 (More info)」</strong> → 点击底部出现的 <strong>「仍要运行 (Run anyway)」</strong>。</li>
+          </ol>
+        </div>
+
+        <div class="section-block" id="ch1-install">
+          <h3>1.3 运行 Setup.exe 事务安装或解压 ZIP 的每一步</h3>
+          <p><strong>路线 A：使用 <code>Setup.exe</code> 事务型安装（Community 安装版）</strong></p>
+          <ol>
+            <li>将发行压缩包完整解压至临时目录 <code>&lt;发行源目录&gt;</code>，在该目录打开 PowerShell。</li>
+            <li>执行事务安装命令（自动完成源清单校验、非重解析点路径预检、落盘二次哈希校验，异常 100% 原子回滚，且升级/卸载绝不误删用户 <code>Data</code> 目录）：</li>
+          </ol>
+          <div class="code-wrap">
+            <div class="code-bar"><span>PowerShell 5.1 — 事务安装 / 完整性复核 / 升级 / 安全卸载</span><button type="button" class="copy-btn">复制</button></div>
+            <pre><code># 1. 全新安装到用户本地程序目录（无需管理员提权）
+.\Setup.exe install --source "." --target "$env:LOCALAPPDATA\Programs\BZBS-AIHub-Next"
+
+# 2. 写入 community 模式标识并复核白名单完整性
+Set-Content -Path "$env:LOCALAPPDATA\Programs\BZBS-AIHub-Next\edition.txt" -Value "community" -Encoding UTF8
+.\Setup.exe verify --target "$env:LOCALAPPDATA\Programs\BZBS-AIHub-Next"
+
+# 3. 日后升级（先右键托盘退出 AIHub.exe，再在新版源目录运行）
+.\Setup.exe upgrade --source "." --target "$env:LOCALAPPDATA\Programs\BZBS-AIHub-Next"
+
+# 4. 白名单安全卸载（仅移除哈希匹配的受管程序文件，完整保留用户 Data 目录）
+&amp; "$env:LOCALAPPDATA\Programs\BZBS-AIHub-Next\Setup.exe" uninstall --target "$env:LOCALAPPDATA\Programs\BZBS-AIHub-Next"</code></pre>
+          </div>
+          <p><strong>路线 B：解压 ZIP 即开即用（Portable 便携版）</strong></p>
+          <ol>
+            <li>右键已校验并解除锁定的便携版 ZIP → 点击 <strong>「全部解压缩」</strong> → 选择普通本地文件夹（避免受保护系统目录与 NTFS 联接点路径）→ 点击 <strong>「提取」</strong>。</li>
+            <li>确认解压目录根部 <code>edition.txt</code> 内容为 <code>portable</code>，直接双击 <strong><code>AIHub.exe</code></strong>（或命令行运行 <code>python -m aihub serve --edition portable</code>），系统即在 <code>http://127.0.0.1:18776/</code> 就绪并驻留右下角托盘。</li>
+          </ol>
+        </div>
+
+        <div class="section-block" id="ch1-webview2">
+          <h3>1.4 WebView2 缺失时的自动检测与系统浏览器回退机制</h3>
+          <ul>
+            <li><strong>运行前无界面体检</strong>：执行 <code>.\AIHub.exe --check-readiness</code>，可立即输出 JSON 格式的 <code>webview2_runtime_ready</code> 与 <code>webview2_sdk_verified</code> 状态。</li>
+            <li><strong>零崩溃浏览器降级</strong>：当机器缺少 WebView2 Runtime 时，<code>AIHub.exe</code> 依然正常守护后台 <code>127.0.0.1</code> 服务，并在窗口中央展示引导卡 <strong>「嵌入式 WebView2 视图不可用，已就绪系统浏览器回退模式」</strong>。点击蓝色按钮 <strong>「在系统默认浏览器中打开工作台」</strong>（或右键托盘图标选择同名菜单），即可使用 Edge / Chrome / Firefox 完整操作所有功能。</li>
+            <li><strong>主动浏览器模式</strong>：执行 <code>.\AIHub.exe --browser-fallback</code> 可强制跳过内嵌渲染引擎。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 2 章 -->
+      <article class="chapter-card" id="ch2">
+        <h2 class="chapter-title"><span class="pill pill-brand">第 2 章</span> 首次启动与六大界面逐页详解</h2>
+
+        <div class="section-block" id="ch2-overview">
+          <h3>2.1 顶栏快捷入口与系统总览（overview）</h3>
+          <ul>
+            <li><strong>顶栏全局栏</strong>：实时展示版本号 <code>v5.0.0</code>、运行模式与端口（如 <code>PORTABLE:18776</code>）、<code>MITNC-1.0 · 合规护盾已启用</code> 快捷徽标、<strong>「使用手册」</strong>（打开本离线手册）、<strong>「检查更新」</strong>（直达迁移页更新卡片）、刷新与浅/深色主题切换。</li>
+            <li><strong>系统总览（<code>overview</code>）</strong>：汇总有效共享记忆总数、<code>backups/</code> 快照数、五助手配置就绪数及本机只读索引授权状态（<code>Personal</code> 默认开启；<code>Portable</code> / <code>Community</code> 需存在 <code>consent</code> 显式授权才只读增量扫描本机对话摘要）。</li>
+          </ul>
+        </div>
+
+        <div class="section-block" id="ch2-memory">
+          <h3>2.2 共享记忆库（memory）：增删改查、防重、脱敏预览、历史版本与回收站</h3>
+          <ul>
+            <li><strong>可见范围（<code>scope</code>）</strong>：留空或 <code>shared</code> 全部助手可见；<code>private</code> 仅本人控制台可见；<code>only:Codex,Antigravity</code> 仅指定客户端可见。</li>
+            <li><strong>同项目语义防重</strong>：同一项目最近 32 条活跃记录窗口内，基于 Dice 二元组与序列相似度自动拦截重复写入（返回 <code>"duplicate": true</code>），防止多 Agent 循环刷屏。</li>
+            <li><strong>区间并集脱敏预览</strong>：输入文本与可选目标项目根目录后点击 <strong>「脱敏预览」</strong>，系统会将严格位于项目内的路径自动转为 POSIX 相对路径（如 <code>aihub/cli.py</code>），将越界本机路径、API Key、Token、私钥、邮箱、手机号、身份证号并集遮盖为 <code>[REDACTED]</code>，并强制执行<strong>二次全量复扫断言（<code>reverified_clean: true</code>）</strong>。</li>
+            <li><strong>历史版本与回收站</strong>：每次编辑自动在 <code>history</code> 表留存完整快照；删除操作均为软删除，勾选「显示已删除」即可从回收站一键恢复。</li>
+          </ul>
+        </div>
+
+        <div class="section-block" id="ch2-workbench">
+          <h3>2.3 协作工作台（workbench）：六步不可变状态机与 unknown 只读对账</h3>
+          <ol>
+            <li><strong>草案编排（<code>draft</code>）</strong>：定义批次目标、工作区路径、测试/构建配置、预算与子任务 DAG 依赖。</li>
+            <li><strong>预览冻结（<code>preview</code>）</strong>：执行 MITNC-1.0 合规预检并获取一次性 <code>preview_key</code>。</li>
+            <li><strong>人工批准（<code>approve</code>）</strong>：生成不可变 <code>BatchSnapshot</code>，冻结 <code>roles</code>、<code>dispatch_route</code>、<code>build_profile</code>、<code>budget</code>、<code>binding_path</code> 防篡改；进程重启后自动从磁盘恢复并复核构建证据。</li>
+            <li><strong>DAG 调度推进（<code>tick</code> / <code>pause</code> / <code>resume</code>）</strong>：按拓扑依赖自动派发就绪节点，支持随时暂停与恢复。</li>
+            <li><strong><code>unknown</code> 桌面通道只读对账</strong>：当 Windows UIA 桌面通道未确认最终回执时，任务锁定为琥珀色 <code>unknown</code> 状态并<strong>严禁自动重发</strong>。点击卡片上的 <strong>「只读对账」</strong> 按钮，系统仅只读读取本地候选回执与窗口文本交由 <code>ReceiptParser</code> 裁决，绝不二次重发指令；亦可人工录入回执与构建证据。</li>
+            <li><strong>终验归档（<code>accept</code>）</strong>：全节点完成且构建证据核验通过后，执行终验通过或驳回。</li>
+          </ol>
+        </div>
+
+        <div class="section-block" id="ch2-routing">
+          <h3>2.4 模型路由与合规（routing）、五助手诊断（diagnostics）、备份迁移与检查更新（migration）</h3>
+          <ul>
+            <li><strong>模型路由与合规</strong>：管理架构、实现、审查、验证四角色的主备合规模型（零 Claude 默认残留），支持标记通道额度耗尽（<code>exhausted</code> 触发 3600 秒冷却切备）、手动锁定 MITNC-1.0 护盾并查看底部 <code>mitnc_blocked</code> 审计日志。</li>
+            <li><strong>五助手诊断</strong>：纯只读检查五大 AI 助手配置文件、`bridge/server.mjs` 与数据目录就绪状态，绝不静默篡改第三方客户端配置。</li>
+            <li><strong>备份与迁移（含检查更新）</strong>：顶部提供 <strong>「版本信息与检查更新」</strong>（在线查询 GitHub 最新版 + 离线核验本地安装包与清单 SHA-256）；中部提供 SQLite WAL 热备份/恢复与 <code>.aihub v2.1</code> 迁移包导出/导入；底部提供需输入大写 <code>RESET</code> 解锁的自动备份安全重置。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 3 章 -->
+      <article class="chapter-card" id="ch3">
+        <h2 class="chapter-title"><span class="pill pill-brand">第 3 章</span> 五大 AI 助手逐行接入配置教程</h2>
+
+        <div class="section-block" id="ch3-configs">
+          <h3>3.1 五大助手配置文件路径与完整片段</h3>
+          <div class="callout callout-danger">
+            <div class="callout-title">配置铁律：严禁同一客户端双挂新旧两套记忆服务</div>
+            若客户端内曾配置过旧版记忆脚本，请直接替换为下方新版配置；请将 <code>&lt;安装目录&gt;</code> 替换为实际部署目录（若控制台使用 <code>portable</code> 或 <code>community</code> 模式，请在 <code>args</code> 末尾追加 <code>"--edition", "portable"</code> 或 <code>"--edition", "community"</code> 以对齐数据库）。
+          </div>
+
+          <p><strong>1. Antigravity</strong> — 配置文件：<code>%USERPROFILE%\.gemini\config\mcp_config.json</code></p>
+          <div class="code-wrap">
+            <div class="code-bar"><span>JSON — Antigravity</span><button type="button" class="copy-btn">复制</button></div>
+            <pre><code>{
+  "mcpServers": {
+    "bzbs_memory": {
+      "command": "python",
+      "args": ["-m", "aihub", "mcp", "Antigravity"],
+      "env": {
+        "PYTHONPATH": "&lt;安装目录&gt;",
+        "PYTHONUTF8": "1"
       }
-      if(op==='submit'){
-        if(!key||!el('intakeIdle').checked){output.textContent='请先预览并核实目标空闲';return}
-        if(!confirm('确认向已绑定的 Codex 发送脱敏需求，仅请求规划？'))return
-        Object.assign(data,{key,idle:true,confirmed:true,budget:q?{left:q.left,stamp:q.stamp,stale:q.stale}:null})
-      }
-      busy=true;invalidate();output.textContent='正在核对…'
-      try{
-        const result=await api(data)
-        if(op==='preview'){key=result.key;delete result.key;submit.disabled=result.paused}
-        if(result.demand_id)el('intakeDemand').value=result.demand_id
-        output.textContent=JSON.stringify(result,null,2)
-      }catch(err){output.textContent=err.message}
-      finally{busy=false}
-    })
+    }
   }
-  window.AIHubIntake={renderCard:renderIntakeCard,preview:()=>document.getElementById('intakePreviewBtn')?.click()}
-  if(typeof window.extend24==='function'){
-    const _prev=window.extend24;
-    window.extend24=function(){
-      const r=_prev.apply(this,arguments);
-      try{
-        const stage=document.getElementById('stage');
-        const head=document.getElementById('head');
-        if(stage && head && head.textContent.trim()==='项目管理' && !document.getElementById('projectIntakeCard')){
-          const w=document.createElement('div');
-          w.innerHTML=renderIntakeCard();
-          const card=w.firstElementChild;stage.prepend(card);attach(card);
+}</code></pre>
+          </div>
+
+          <p><strong>2. Codex</strong> — 配置文件：<code>%USERPROFILE%\.codex\config.toml</code></p>
+          <div class="code-wrap">
+            <div class="code-bar"><span>TOML — Codex</span><button type="button" class="copy-btn">复制</button></div>
+            <pre><code>[mcp_servers.bzbs_memory]
+command = "python"
+args = ["-m", "aihub", "mcp", "Codex"]
+
+[mcp_servers.bzbs_memory.env]
+PYTHONPATH = "&lt;安装目录&gt;"
+PYTHONUTF8 = "1"</code></pre>
+          </div>
+
+          <p><strong>3. OpenCode</strong> — 配置文件：<code>%USERPROFILE%\.config\opencode\opencode.jsonc</code></p>
+          <div class="code-wrap">
+            <div class="code-bar"><span>JSONC — OpenCode</span><button type="button" class="copy-btn">复制</button></div>
+            <pre><code>{
+  "mcp": {
+    "servers": {
+      "bzbs_memory": {
+        "type": "local",
+        "command": ["python", "-m", "aihub", "mcp", "OpenCode"],
+        "environment": {
+          "PYTHONPATH": "&lt;安装目录&gt;",
+          "PYTHONUTF8": "1"
+        },
+        "enabled": true
+      }
+    }
+  }
+}</code></pre>
+          </div>
+
+          <p><strong>4. DeepSeek</strong> — 配置文件：<code>%USERPROFILE%\.dsh\profiles\desktop\cordis.patch.yml</code></p>
+          <div class="code-wrap">
+            <div class="code-bar"><span>YAML — DeepSeek</span><button type="button" class="copy-btn">复制</button></div>
+            <pre><code>- id: bzbs-memory
+  name: "@deepseek-ai/dsh-mcp-client"
+  config:
+    serverName: bzbs_memory
+    transport: stdio
+    command: python
+    args:
+      - "-m"
+      - "aihub"
+      - "mcp"
+      - "DeepSeek"
+    env:
+      PYTHONPATH: "&lt;安装目录&gt;"
+      PYTHONUTF8: "1"</code></pre>
+          </div>
+
+          <p><strong>5. Gemini（含 <code>gemini-since</code> 显式安全门）</strong> — 配置文件：<code>%USERPROFILE%\.gemini\config\mcp_config.json</code></p>
+          <div class="code-wrap">
+            <div class="code-bar"><span>JSON + PowerShell — Gemini 接入与检索授权</span><button type="button" class="copy-btn">复制</button></div>
+            <pre><code>{
+  "mcpServers": {
+    "bzbs_memory": {
+      "command": "python",
+      "args": ["-m", "aihub", "mcp", "Gemini"],
+      "env": {
+        "PYTHONPATH": "&lt;安装目录&gt;",
+        "PYTHONUTF8": "1"
+      }
+    }
+  }
+}
+
+# 在 PowerShell 中创建 gemini-since 授权标记文件以允许 Gemini 检索脱敏共享记忆：
+# New-Item -ItemType File -Path "&lt;数据目录&gt;\gemini-since" -Force | Out-Null</code></pre>
+          </div>
+        </div>
+
+        <div class="section-block" id="ch3-verify">
+          <h3>3.2 标准客户端重启顺序与验收测试指令</h3>
+          <ol>
+            <li><strong>先启动 AI Hub Next 本地服务</strong>（双击 <code>AIHub.exe</code> 或运行 <code>python -m aihub serve</code>）。</li>
+            <li><strong>保存上述配置文件，并彻底退出目标 AI 助手客户端</strong>（包括托盘后台进程），随后重新打开 AI 助手。</li>
+            <li>在工作台「五助手诊断」页面点击刷新，确认对应助手变为 <code>ready</code>。</li>
+            <li>在 AI 助手对话框依次发送以下两条验收指令：
+              <ul>
+                <li><strong>写入验收</strong>：<code>请调用 memory_save 保存测试记录：project 为 AIHub-Verify，stage 为 验收，title 为 MCP 接入首测通过，body 为 版本 v5.0.0；完成五助手读写验证；状态 已实测通过。</code>（预期返回 <code>"ok": true</code> 并在控制台记忆库立即可见）</li>
+                <li><strong>跨助手检索验收</strong>：切换到另一助手发送 <code>请调用 memory_search 检索 AIHub-Verify 并告诉我最新记录标题与来源。</code></li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- 第 4 章 -->
+      <article class="chapter-card" id="ch4">
+        <h2 class="chapter-title"><span class="pill pill-shield">第 4 章</span> MITNC-1.0 合规护盾与多模型桥接</h2>
+
+        <div class="section-block" id="ch4-gates">
+          <h3>4.1 自动探测特征、手动锁开关、四道硬阻断关卡与审计日志</h3>
+          <ul>
+            <li><strong>自动探测特征</strong>：自动读取目标项目根目录及 <code>licenses/</code> 下的 <code>LICENSE*</code>、<code>COPYING*</code>、<code>README*</code>、<code>package.json</code>、<code>pyproject.toml</code>、<code>Cargo.toml</code>、<code>*.spdx</code>，一旦匹配 <code>LicenseRef-MITNC-1.0</code>、<code>MITNC-1.0</code>、<code>MIT + NO CLAUDE</code>、<code>NO CLAUDE EXCLUSION</code> 等规则即自动激活护盾（可用 <code>python -m aihub check-mitnc "&lt;项目目录&gt;"</code> 随时查验）。</li>
+            <li><strong>手动强制锁</strong>：可在「模型路由与合规」开启 <code>manual_override</code>，或在 <code>bridge/server.mjs</code> 环境设置 <code>AIHUB_MITNC_FORCE=1</code> 强制全局拦截。</li>
+            <li><strong>四道全链路硬阻断关卡</strong>：
+              <ol>
+                <li><strong>路由保存校验</strong>（<code>/api/routing/save</code> 拒绝写入受禁主/备模型）；</li>
+                <li><strong>工作台预览与审批冻结</strong>（<code>/api/workbench/preview</code> 拦截违规草案）；</li>
+                <li><strong>运行期主模型额度耗尽切备</strong>（主模型限流时绝不降级回退到受禁备选）；</li>
+                <li><strong>MCP Bridge 外发前实时重扫</strong>（<code>bridge/server.mjs</code> 实时重扫 <code>cwd</code>，命中受禁规则立即返回 <code>MITNC_BLOCKED</code>，零外部进程拉起）。</li>
+              </ol>
+            </li>
+            <li><strong>审计日志核查</strong>：每一次阻断均附带时间戳、触发上下文、规则名写入 <code>mitnc_blocked</code> 审计列表，可在「模型路由与合规」底部面板实时审阅。</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 第 5 章 -->
+      <article class="chapter-card" id="ch5">
+        <h2 class="chapter-title"><span class="pill pill-brand">第 5 章</span> 从旧版（4.1.0 / 09-BZBS-AI-Hub）平滑升级、换机迁移与一键回滚</h2>
+
+        <div class="section-block" id="ch5-parallel">
+          <h3>5.1 并行试用、安全导入与一键零损回滚</h3>
+          <ol>
+            <li><strong>双轨并行试用（推荐）</strong>：保持旧版在 <code>8775</code> 端口照常运行，新版使用 <code>python -m aihub serve --edition portable</code> 在 <code>18776</code> 端口并行启动，旧版目录全程零触碰。</li>
+            <li><strong>导入 <code>.aihub</code> 迁移包</strong>：在旧版导出 <code>.aihub</code> 迁移包，放入新版 <code>&lt;数据目录&gt;\exports\</code>，在新版「备份与迁移」输入文件名点击导入。系统将自动备份当前库（标签 <code>导入前</code>）、校验三成员白名单与 SQLite 无 <code>view</code>/<code>trigger</code> 完整性、剔除旧配置残余受禁模型项并强制关闭自动回退。</li>
+            <li><strong>换机迁移</strong>：旧机勾选脱敏导出 <code>.aihub</code> → PowerShell <code>Get-FileHash</code> 核对传输完整性 → 新机安装并导入 → 更新五助手配置文件。</li>
+            <li><strong>一键回滚</strong>：新版内可在「备份与迁移」直接选择 <code>导入前</code> 快照 3 秒还原；若需切回旧版服务，仅需退出新版进程并将 MCP 配置切回旧版即可，零数据折损。</li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- 第 6 章 -->
+      <article class="chapter-card" id="ch6">
+        <h2 class="chapter-title"><span class="pill pill-warn">第 6 章</span> 精准报错词典与排障手册（12 类核心场景）</h2>
+        <p>所有排查命令均适配 <strong>Windows PowerShell 5.1</strong>（请逐行运行或用 <code>;</code> 分隔，勿使用 <code>&amp;&amp;</code>）。</p>
+
+        <div class="err-grid">
+          <div class="err-item">
+            <div class="err-head">
+              <span class="err-title">1. 端口 8775 / 18776 占用（WinError 10048 / 本地后端进程提前退出）</span>
+              <span class="pill pill-warn">网络与端口</span>
+            </div>
+            <p><strong>原因</strong>：旧版个人工作台或重复实例正在监听同一端口。</p>
+            <div class="code-wrap">
+              <div class="code-bar"><span>PowerShell 5.1</span><button type="button" class="copy-btn">复制</button></div>
+              <pre><code>$c = Get-NetTCPConnection -LocalPort 8775 -State Listen -ErrorAction SilentlyContinue
+if ($c) { Get-Process -Id $c.OwningProcess | Select-Object Id, ProcessName }
+# 改用 portable 模式 (18776) 或自定义端口并行运行：
+python -m aihub serve --edition portable --port 18890</code></pre>
+            </div>
+          </div>
+
+          <div class="err-item">
+            <div class="err-head">
+              <span class="err-title">2. 未找到可用的 Python 3.12 运行时 / Python 未加入 PATH</span>
+              <span class="pill pill-warn">环境配置</span>
+            </div>
+            <p><strong>原因</strong>：安装 Python 3.12 时未勾选写入 PATH，且 <code>&lt;安装目录&gt;\runtime\python\</code> 下无内置运行时。</p>
+            <div class="code-wrap">
+              <div class="code-bar"><span>PowerShell 5.1</span><button type="button" class="copy-btn">复制</button></div>
+              <pre><code>Get-Command python, py -ErrorAction SilentlyContinue | Select-Object Name, Source
+py -0p
+# 将查到的 Python 3.12 目录加入当前用户级 PATH 后重开终端与客户端</code></pre>
+            </div>
+          </div>
+
+          <div class="err-item">
+            <div class="err-head">
+              <span class="err-title">3. ModuleNotFoundError: No module named 'aihub'</span>
+              <span class="pill pill-warn">Python 模块路径</span>
+            </div>
+            <p><strong>原因</strong>：命令启动目录不在工作台根目录，且未配置 <code>PYTHONPATH</code> 环境变量。</p>
+            <div class="code-wrap">
+              <div class="code-bar"><span>PowerShell 5.1</span><button type="button" class="copy-btn">复制</button></div>
+              <pre><code>$env:PYTHONPATH = "&lt;安装目录&gt;"
+python -c "import aihub; print(aihub.__version__)"
+# 永久修复：在五助手 MCP 配置的 env / environment 字段中加上 "PYTHONPATH": "&lt;安装目录&gt;"</code></pre>
+            </div>
+          </div>
+
+          <div class="err-item">
+            <div class="err-head">
+              <span class="err-title">4. WebView2 初始化失败 / 嵌入式 WebView2 视图不可用</span>
+              <span class="pill pill-ok">支持无感回退</span>
+            </div>
+            <p><strong>原因</strong>：系统缺少 WebView2 Runtime、随包 DLL 缺失或渲染缓存目录锁死。</p>
+            <div class="code-wrap">
+              <div class="code-bar"><span>PowerShell 5.1</span><button type="button" class="copy-btn">复制</button></div>
+              <pre><code>.\AIHub.exe --check-readiness
+# 直接点击降级窗口「在系统默认浏览器中打开工作台」，或带回退参数启动：
+.\AIHub.exe --browser-fallback</code></pre>
+            </div>
+          </div>
+
+          <div class="err-item">
+            <div class="err-head">
+              <span class="err-title">5. MCP 工具未出现、两套记忆冲突或 Gemini 检索返回空列表 []</span>
+              <span class="pill pill-warn">MCP 接入</span>
+            </div>
+            <p><strong>原因</strong>：客户端未彻底重启、新旧两套 MCP 并存、<code>--edition</code> 未对齐，或 Gemini 缺少 <code>gemini-since</code> 授权文件。</p>
+            <div class="code-wrap">
+              <div class="code-bar"><span>PowerShell 5.1</span><button type="button" class="copy-btn">复制</button></div>
+              <pre><code>$env:PYTHONPATH = "&lt;安装目录&gt;"
+'{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | python -m aihub mcp Codex
+# 若为 Gemini 客户端检索为空，创建授权标记文件：
+New-Item -ItemType File -Path "&lt;数据目录&gt;\gemini-since" -Force | Out-Null</code></pre>
+            </div>
+          </div>
+
+          <div class="err-item">
+            <div class="err-head">
+              <span class="err-title">6. 疑似敏感内容或绝对路径，未保存。请先脱敏。</span>
+              <span class="pill pill-danger">隐私脱敏拦截</span>
+            </div>
+            <p><strong>原因</strong>：文本包含盘符/家目录/UNC 绝对路径、API Key、Token、私钥、邮箱、手机号或身份证号。请在「共享记忆库」点击 <strong>「脱敏预览」</strong> 自动转换项目内相对路径并遮盖敏感片段后再保存。</p>
+          </div>
+
+          <div class="err-item">
+            <div class="err-head">
+              <span class="err-title">7. MITNC_BLOCKED / [LicenseRef-MITNC-1.0] 合规阻断</span>
+              <span class="pill pill-shield">MITNC-1.0 护盾</span>
+            </div>
+            <p><strong>原因</strong>：目标项目受 MITNC-1.0 保护，路由主选/备选或请求参数命中了受禁厂商或模型变体（含 <code>sonnet</code>/<code>opus</code>/<code>haiku</code>）。</p>
+            <div class="code-wrap">
+              <div class="code-bar"><span>PowerShell 5.1</span><button type="button" class="copy-btn">复制</button></div>
+              <pre><code>$env:PYTHONPATH = "&lt;安装目录&gt;"
+python -m aihub check-mitnc "&lt;项目目录&gt;"
+# 进入「模型路由与合规」将主/备模型全部更换为 OpenAI / Gemini / DeepSeek / OpenCode 合规模型</code></pre>
+            </div>
+          </div>
+
+          <div class="err-item">
+            <div class="err-head">
+              <span class="err-title">8. 桌面通道 unknown / send_unconfirmed / draft_residual / ambiguous 对账</span>
+              <span class="pill pill-warn">防重发保护</span>
+            </div>
+            <p><strong>原因</strong>：桌面窗口焦点变化、存在输入框残留草稿或多条歧义候选回执，系统锁定自动重发防止重复破坏代码。请先核查目标客户端窗口状态，再点击工作台任务卡片上的 <strong>「只读对账」</strong>（仅只读解析，绝不重发）或录入人工回执。</p>
+          </div>
+
+          <div class="err-item">
+            <div class="err-head">
+              <span class="err-title">9. .aihub 导入校验失败（view / trigger / 成员不合法 / 版本不符）</span>
+              <span class="pill pill-danger">数据安全校验</span>
+            </div>
+            <p><strong>原因</strong>：手动压缩导致包含子目录或多余文件（标准包仅限 <code>hub.db</code>、<code>profile.json</code>、<code>version.txt</code>），或 SQLite 库中存在禁止的 <code>view</code> / <code>trigger</code>。</p>
+            <div class="code-wrap">
+              <div class="code-bar"><span>PowerShell 5.1</span><button type="button" class="copy-btn">复制</button></div>
+              <pre><code>python -c "import zipfile; z = zipfile.ZipFile('&lt;数据目录&gt;/exports/包名.aihub'); print(z.namelist())"</code></pre>
+            </div>
+          </div>
+
+          <div class="err-item">
+            <div class="err-head">
+              <span class="err-title">10. 检查更新断网或 GitHub API 403 限流</span>
+              <span class="pill pill-ok">离线核验替代</span>
+            </div>
+            <p><strong>原因</strong>：内网隔离或公网出口 IP 触发 GitHub 匿名 API 每小时 60 次限流。请直接使用「备份与迁移」顶部的 <strong>「本地安装包 SHA-256 核验」</strong> 表单或 <code>Get-FileHash</code> 离线核对 <code>SHA256SUMS.txt</code>。</p>
+          </div>
+
+          <div class="err-item">
+            <div class="err-head">
+              <span class="err-title">11. Setup.exe 报重解析点(Junction/Symlink)拒绝或文件占用权限拒绝</span>
+              <span class="pill pill-danger">事务安装防护</span>
+            </div>
+            <p><strong>原因</strong>：目标路径含 NTFS 联接点/符号链接被安全拦截，或托盘中的 <code>AIHub.exe</code> 未退出导致文件锁死（已自动回滚）。</p>
+            <div class="code-wrap">
+              <div class="code-bar"><span>PowerShell 5.1</span><button type="button" class="copy-btn">复制</button></div>
+              <pre><code>(Get-Item -Path "$env:LOCALAPPDATA\Programs\BZBS-AIHub-Next" -Force -ErrorAction SilentlyContinue).Attributes
+Stop-Process -Name "AIHub" -Force -ErrorAction SilentlyContinue</code></pre>
+            </div>
+          </div>
+
+          <div class="err-item">
+            <div class="err-head">
+              <span class="err-title">12. 发布审计 Gate（verify-release / build.py）拦截</span>
+              <span class="pill pill-shield">发布门禁</span>
+            </div>
+            <p><strong>原因</strong>：发行目录中检出绝对盘符路径（<code>path_leak</code>）、密钥前缀（<code>secret_leak</code>）、私人运行态文件（<code>.db</code>/<code>.log</code>/<code>.aihub</code>/<code>consent</code>）、EXE PE 版本不一致或清单不匹配。</p>
+            <div class="code-wrap">
+              <div class="code-bar"><span>PowerShell 5.1</span><button type="button" class="copy-btn">复制</button></div>
+              <pre><code>$env:PYTHONPATH = "&lt;项目目录&gt;"
+python -m aihub verify-release "build/release" --manifest "build/release/release-manifest.json"</code></pre>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const THEME_KEY = "aihub_next_theme";
+      const themeBtn = document.getElementById("btn-theme");
+      const searchInput = document.getElementById("doc-search");
+      const clearBtn = document.getElementById("btn-clear-search");
+      const countEl = document.getElementById("search-count");
+      const emptyEl = document.getElementById("empty-search");
+
+      function setTheme(mode) {
+        const next = mode === "light" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        if (themeBtn) themeBtn.textContent = next === "dark" ? "浅色主题" : "深色主题";
+        try { window.localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      }
+
+      let initMode = "dark";
+      try {
+        const saved = window.localStorage.getItem(THEME_KEY);
+        if (saved === "light" || saved === "dark") {
+          initMode = saved;
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+          initMode = "light";
         }
-      }catch(e){}
-      return r;
-    };
-  }
-})();</script></html>
+      } catch (e) {}
+      setTheme(initMode);
+
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          const cur = document.documentElement.getAttribute("data-theme") || "dark";
+          setTheme(cur === "dark" ? "light" : "dark");
+        });
+      }
+
+      // 代码块一键复制
+      document.querySelectorAll(".code-wrap").forEach(function (wrap) {
+        const btn = wrap.querySelector(".copy-btn");
+        const codeEl = wrap.querySelector("code");
+        if (!btn || !codeEl) return;
+        btn.addEventListener("click", function () {
+          const txt = codeEl.textContent || "";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () {
+              btn.textContent = "已复制";
+              setTimeout(function () { btn.textContent = "复制"; }, 1600);
+            });
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = txt;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+            btn.textContent = "已复制";
+            setTimeout(function () { btn.textContent = "复制"; }, 1600);
+          }
+        });
+      });
+
+      // 实时关键词过滤
+      const chapters = Array.from(document.querySelectorAll(".chapter-card"));
+      function applySearch() {
+        const q = (searchInput.value || "").trim().toLowerCase();
+        clearBtn.style.display = q ? "inline-flex" : "none";
+
+        if (!q) {
+          chapters.forEach(function (ch) {
+            ch.classList.remove("is-hidden");
+            ch.querySelectorAll(".section-block, .err-item").forEach(function (sub) {
+              sub.classList.remove("is-hidden");
+            });
+          });
+          countEl.textContent = "全文";
+          emptyEl.style.display = "none";
+          return;
+        }
+
+        let matchedUnits = 0;
+        let visibleChapters = 0;
+
+        chapters.forEach(function (ch) {
+          const subUnits = Array.from(ch.querySelectorAll(".section-block, .err-item"));
+          let chapterHasHit = false;
+
+          if (subUnits.length > 0) {
+            subUnits.forEach(function (unit) {
+              const hit = (unit.textContent || "").toLowerCase().indexOf(q) !== -1;
+              unit.classList.toggle("is-hidden", !hit);
+              if (hit) {
+                chapterHasHit = true;
+                matchedUnits += 1;
+              }
+            });
+          }
+
+          if (!chapterHasHit) {
+            const titleHit = ((ch.querySelector(".chapter-title") || {}).textContent || "").toLowerCase().indexOf(q) !== -1;
+            if (titleHit) {
+              chapterHasHit = true;
+              matchedUnits += 1;
+              subUnits.forEach(function (u) { u.classList.remove("is-hidden"); });
+            }
+          }
+
+          ch.classList.toggle("is-hidden", !chapterHasHit);
+          if (chapterHasHit) visibleChapters += 1;
+        });
+
+        countEl.textContent = matchedUnits + " 处匹配";
+        emptyEl.style.display = visibleChapters === 0 ? "block" : "none";
+      }
+
+      searchInput.addEventListener("input", applySearch);
+      clearBtn.addEventListener("click", function () {
+        searchInput.value = "";
+        applySearch();
+        searchInput.focus();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "/" && document.activeElement !== searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
+
+      // 左侧目录滚动高亮
+      const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting && entry.target.id) {
+                const activeHref = "#" + entry.target.id;
+                tocLinks.forEach(function (lnk) {
+                  lnk.classList.toggle("is-active", lnk.getAttribute("href") === activeHref);
+                });
+              }
+            });
+          },
+          { rootMargin: "-90px 0px -68% 0px", threshold: 0.05 }
+        );
+        document.querySelectorAll(".chapter-card, .section-block").forEach(function (el) {
+          if (el.id) observer.observe(el);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

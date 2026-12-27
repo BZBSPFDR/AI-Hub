@@ -1,19 +1,16 @@
-# 第三方组件与修改说明
+# 第三方组件与许可证声明 (Third-Party Notices)
 
-完整许可和作者声明保存在本目录旁的 [licenses](licenses/) 文件夹。分发时请保留它们。下列名称仅用于识别兼容性及来源。第三方厂商不为本产品背书。
+本项目自身采用 **MIT + NO CLAUDE License (MITNC-1.0)**（`SPDX-License-Identifier: LicenseRef-MITNC-1.0`），详见根目录 `LICENSE` 与 `licenses/MITNC-1.0.txt`。
 
-| 组件 | 用途及分发说明 | 随附条款 |
-|---|---|---|
-| TriBody · AFangTeam | 基于 MIT 授权的监控及协作代码调整了界面、工作流和本机接入 | [TriBody](licenses/TriBody.txt) |
-| [CPython 3.12.10](https://docs.python.org/3.12/license.html) | 随附精简 Windows 运行环境。调整模块集合和搜索路径，将 PyYAML 模块放入标准库压缩包。保留原始许可，未修改解释器二进制。 | [PSF 及 Windows 附加条件](licenses/Python.txt) · [标准库声明](licenses/CPython-notices.txt) |
-| [PyYAML 6.0.3](https://github.com/yaml/pyyaml) | YAML 配置处理，MIT | [PyYAML](licenses/PyYAML.txt) |
-| [Node.js 26.13.1](https://github.com/nodejs/node/blob/v26.13.1/LICENSE) | 本机脚本运行时，包含 Node.js 自身及其依赖的许可 | [Node](licenses/Node.txt) |
-| [Microsoft WebView2 SDK 1.0.2903.40](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.2903.40) | Core、WinForms 和 x64 Loader，遵守随包的 Microsoft 许可与第三方声明 | [许可](licenses/WebView2-LICENSE.txt) · [声明](licenses/WebView2-NOTICE.txt) |
-| OpenSSL 3.0.16 | Python 的 SSL 与密码库，Apache-2.0 | [OpenSSL](licenses/OpenSSL.txt) |
-| Expat 2.7.1、zlib 1.3.1、libmpdec 2.5.1 | Python 的 XML、压缩与十进制运算依赖 | [Expat](licenses/Expat.txt) · [zlib](licenses/zlib.txt) · [libmpdec](licenses/libmpdec.txt) |
-| libffi、bzip2、Unicode 数据、liblzma | Python 运行时相关依赖，XZ 项目仅使用 liblzma | [Python](licenses/Python.txt) · [Unicode](licenses/Unicode.txt) · [XZ](licenses/XZ.txt) |
-| [SQLite 3.49.1](https://www.sqlite.org/copyright.html) | 本地数据库引擎，SQLite 上游声明核心代码属公有领域 | 参见上游声明 |
+## 运行时与发行包依赖清单
 
-Windows、.NET Framework、Edge WebView2 Runtime和 AI 客户端由用户按各自许可另行取得。未附带模型权重、订阅或账号。
+| 组件 | 用途 | 许可证 | 随包位置 / 文本 | 兼容性核查 |
+|---|---|---|---|---|
+| Python 3.12 标准库 | 核心后端、HTTP 服务、MCP、SQLite、证据核验 | PSF-2.0 | 本机或发行版运行时 | 宽松许可，无 GPL 传染冲突 |
+| Node.js (标准库 ESM) | `bridge/server.mjs` 多模型 MCP stdio 桥接 | MIT | 本机或发行版运行时 | 宽松许可，无冲突 |
+| Microsoft Edge WebView2 SDK (`Microsoft.Web.WebView2.Core.dll`, `Microsoft.Web.WebView2.WinForms.dll`, `WebView2Loader.dll`) | Windows 桌面窗口宿主 | Microsoft WebView2 License | `deps/webview/` & `licenses/WebView2-LICENSE.txt`, `licenses/WebView2-NOTICE.txt` | 允许随桌面应用再分发，无传染冲突 |
+| Web 前端 (`web/`) | 原生 ES2022 + CSS 变量控制台 | LicenseRef-MITNC-1.0 | 零第三方 npm 包依赖 | 无第三方许可冲突 |
 
-便携版及社区版在应用目录内附带 CPython 3.12.10 随附的 vcruntime140.dll 和 vcruntime140_1.dll。请保留 licenses/Python.txt 中 Microsoft 可再分发代码条款。WebView2 Runtime 由用户按需从 Microsoft 获取。
+## 核查结论
+- 后端 `pyproject.toml` 声明 `dependencies = []`，无任何第三方 Python 包依赖。
+- 前端与 MCP Bridge 零第三方 npm 运行时依赖，无 GPL/AGPL 传染性许可冲突，符合 MITNC-1.0 发布要求。
